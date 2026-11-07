@@ -43,7 +43,7 @@ class AddressController extends Controller
 
         $address = DB::transaction(function () use ($user, $validated) {
             $hasExisting = $user->addresses()->exists();
-            $isPrimary = ! $hasExisting || (! empty($validated['is_primary']) && (bool) $validated['is_primary']);
+            $isPrimary = ! $hasExisting || ! empty($validated['is_primary']);
 
             if ($isPrimary && $hasExisting) {
                 $user->addresses()->update(['is_primary' => false]);
@@ -52,7 +52,10 @@ class AddressController extends Controller
             $validated['user_id'] = $user->id;
             $validated['is_primary'] = $isPrimary;
 
-            return Address::create($validated);
+            /** @var Address $created */
+            $created = Address::query()->create($validated);
+
+            return $created;
         });
 
         return response()->json([
@@ -173,4 +176,3 @@ class AddressController extends Controller
         ]);
     }
 }
-

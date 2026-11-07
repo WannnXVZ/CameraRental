@@ -114,9 +114,9 @@ flowchart TD
 - [x] Migrasi tabel sistem & pelacakan: `notifications`, `device_tokens`, `settings`, `audit_logs`, `jobs`, `failed_jobs`.
 - [x] Pembuatan Database Seeders untuk default role admin, kategori awal, jenis dokumen jaminan, metode pembayaran, dan default settings.
 
-### Fase 3: Backend Authentication, Authorization & User Profile Core
-- [ ] Setup Laravel Sanctum untuk SPA Session (Web Customer & Admin) dan Bearer Token (Mobile).
-- [ ] Implementasi Form Requests & Controllers:
+### Fase 3: Backend Authentication, Authorization & User Profile Core - *SELESAI*
+- [x] Setup Laravel Sanctum untuk SPA Session (Web Customer & Admin) dan Bearer Token (Mobile).
+- [x] Implementasi Form Requests & Controllers:
   - `API-AUTH-01` Register Pelanggan
   - `API-AUTH-02` Login Pelanggan (Web Cookie)
   - `API-AUTH-03` Login Android (Sanctum Token)
@@ -124,19 +124,21 @@ flowchart TD
   - `API-AUTH-05` Endpoint `/auth/me`
   - `API-AUTH-06..08` Forgot password, reset password & change password
   - `API-AUTH-11..13` Dedicated Admin Login, Logout & Me
-- [ ] Implementasi Middleware `role:admin` dan `role:customer`.
-- [ ] CRUD Alamat Pelanggan (`API-ADR-01..06`) dengan jaminan 1 alamat utama aktif.
-- [ ] Pengelolaan device token push notification (`API-PRF-03..04`).
+- [x] Implementasi Middleware `role:admin` dan `role:customer`.
+- [x] CRUD Alamat Pelanggan (`API-ADR-01..06`) dengan jaminan 1 alamat utama aktif.
+- [x] Pengelolaan device token push notification (`API-PRF-03..04`).
+- [x] Automated Feature Testing (18 tests, 55 assertions: `AuthTest`, `AddressTest`, `ProfileTest`).
 
-### Fase 4: Modul Katalog, Inventaris & Ketersediaan
-- [ ] Public Catalog API: `GET /cameras`, detail kamera dengan slug, filter kategori/merek/harga/tanggal (`API-CAT-01..04`, `API-CTG-01..03`).
-- [ ] Engine Pemeriksaan Ketersediaan (`API-AVL-01..03`):
-  - Perhitungan ketersediaan berbasis `camera_units` berstatus `active`.
+### Fase 4: Modul Katalog, Inventaris & Ketersediaan - *SELESAI*
+- [x] Public Catalog API: `GET /cameras`, detail kamera dengan slug, filter kategori/merek/harga/tanggal (`API-CAT-01..04`, `API-CTG-01..03`).
+- [x] Engine Pemeriksaan Ketersediaan (`API-AVL-01..03`):
+  - Perhitungan ketersediaan berbasis `camera_units` berstatus `active` via `AvailabilityService`.
   - Memfilter unit yang sedang dialokasikan (`booking_item_units` dengan `released_at IS NULL` dan overlap tanggal) atau dalam perawatan (`unit_maintenances`).
-- [ ] Admin Inventory API (`API-AIV-01..20`):
+- [x] Admin Inventory API (`API-AIV-01..20`):
   - CRUD Kategori
   - CRUD Kamera, upload multi-gambar, manajemen spesifikasi
   - CRUD Unit Fisik (`unit_code`), riwayat unit, penjadwalan perawatan.
+- [x] Automated Feature Testing (11 tests, 45 assertions: `CatalogTest`, `AdminInventoryTest`). Total backend test suite: 29 tests, 100 assertions passing.
 
 ### Fase 5: Keranjang & Engine Booking (Anti Double-Booking)
 - [ ] API Keranjang tersimpan di server (`API-CRT-01..05`).

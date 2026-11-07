@@ -56,4 +56,3 @@ class PaymentMethodSeeder extends Seeder
         }
     }
 }
-

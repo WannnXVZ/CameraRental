@@ -49,8 +49,6 @@ class AuthController extends Controller
      */
     public function login(LoginRequest $request): JsonResponse
     {
-        $credentials = $request->only('email', 'password');
-
         /** @var User|null $user */
         $user = User::query()->where('email', Str::lower(trim($request->string('email'))))->first();
 
@@ -75,8 +73,11 @@ class AuthController extends Controller
             ], Response::HTTP_FORBIDDEN);
         }
 
-        Auth::guard('web')->login($user, $request->boolean('remember'));
-        $request->session()->regenerate();
+        Auth::login($user, $request->boolean('remember'));
+
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
 
         $user->update(['last_login_at' => now()]);
 
@@ -143,13 +144,14 @@ class AuthController extends Controller
 
         if ($user) {
             // Revoke current mobile access token if authenticated via PAT
-            if ($user->currentAccessToken()) {
-                $user->currentAccessToken()->delete();
+            $token = $user->currentAccessToken();
+            if ($token) {
+                $token->delete();
             }
 
             // Invalidate web session if present
             if ($request->hasSession()) {
-                Auth::guard('web')->logout();
+                Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
             }
@@ -177,7 +179,7 @@ class AuthController extends Controller
      */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
-        $status = Password::sendResetLink($request->only('email'));
+        Password::sendResetLink($request->only('email'));
 
         // Always return neutral 200 response to prevent email enumeration
         return response()->json([
@@ -238,4 +240,3 @@ class AuthController extends Controller
         ]);
     }
 }
-

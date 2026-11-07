@@ -45,4 +45,3 @@ class ProfileController extends Controller
         ]);
     }
 }
-

@@ -62,4 +62,3 @@ class DeviceTokenController extends Controller
         return response()->noContent();
     }
 }
-

@@ -43,8 +43,11 @@ class AdminAuthController extends Controller
             ], Response::HTTP_FORBIDDEN);
         }
 
-        Auth::guard('web')->login($user, $request->boolean('remember'));
-        $request->session()->regenerate();
+        Auth::login($user, $request->boolean('remember'));
+
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
 
         $user->update(['last_login_at' => now()]);
 
@@ -63,7 +66,7 @@ class AdminAuthController extends Controller
     public function logout(Request $request): Response
     {
         if ($request->hasSession()) {
-            Auth::guard('web')->logout();
+            Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
         }
@@ -85,4 +88,3 @@ class AdminAuthController extends Controller
         ]);
     }
 }
-

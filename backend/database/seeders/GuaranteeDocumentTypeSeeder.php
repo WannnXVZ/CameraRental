@@ -61,4 +61,3 @@ class GuaranteeDocumentTypeSeeder extends Seeder
         }
     }
 }
-

@@ -68,4 +68,3 @@ class SettingSeeder extends Seeder
         }
     }
 }
-

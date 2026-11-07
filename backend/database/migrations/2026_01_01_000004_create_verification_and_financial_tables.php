@@ -158,4 +158,3 @@ return new class extends Migration
         Schema::dropIfExists('guarantee_document_types');
     }
 };
-
