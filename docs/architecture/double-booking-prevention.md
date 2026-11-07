@@ -30,8 +30,11 @@ ALTER TABLE booking_item_units
 ```
 
 ### Durasi Inclusive
+
 Karena durasi sewa bersifat inklusif (`Total Hari = Selesai - Mulai + 1`), `rental_period` dibentuk menggunakan rentang tertutup `[]`:
+
 ```sql
 rental_period daterange GENERATED ALWAYS AS (daterange(start_date, end_date, '[]')) STORED
 ```
+
 Dengan demikian, bila Unit A disewa 10 Des - 12 Des dan ada permintaan sewa lain pada 12 Des - 14 Des, PostgreSQL secara otomatis menolak permintaan kedua dengan error code `23P01`.

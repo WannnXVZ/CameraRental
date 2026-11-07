@@ -1,0 +1,24 @@
+{
+  "name": "camerarental-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend-customer",
+    "frontend-admin",
+    "mobile-customer",
+    "shared"
+  ],
+  "scripts": {
+    "dev:customer": "npm run dev --workspace=@camerarental/frontend-customer",
+    "dev:admin": "npm run dev --workspace=@camerarental/frontend-admin",
+    "dev:mobile": "npm run start --workspace=@camerarental/mobile-customer",
+    "build:customer": "npm run build --workspace=@camerarental/frontend-customer",
+    "build:admin": "npm run build --workspace=@camerarental/frontend-admin",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
+}

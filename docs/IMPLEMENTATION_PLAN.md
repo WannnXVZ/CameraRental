@@ -88,31 +88,31 @@ flowchart TD
 - [x] Setup `.gitignore` monorepo komprehensif (PHP, Node, Expo, Environment secrets).
 - [x] Dokumentasi README untuk root dan masing-masing sub-proyek.
 
-### Fase 1: Fondasi Tooling & Konfigurasi Lingkungan
-- [ ] Setup runtime PHP 8.3+ / Composer dan inisialisasi skeleton Laravel 13 di `backend/`.
-- [ ] Setup Node.js workspace, Vite + React + TypeScript di `frontend-customer/` dan `frontend-admin/`.
-- [ ] Inisialisasi proyek Expo di `mobile-customer/`.
-- [ ] Setup file konfigurasi environment (`.env.example`) untuk masing-masing modul.
-- [ ] Konfigurasi koneksi Supabase (PostgreSQL & Storage S3-compatible).
-- [ ] Setup linter & formatter (Laravel Pint / PHPStan, ESLint, Prettier).
+### Fase 1: Fondasi Tooling & Konfigurasi Lingkungan - *SELESAI*
+- [x] Setup runtime PHP 8.3+ / Composer dan inisialisasi skeleton Laravel 13 di `backend/`.
+- [x] Setup Node.js workspace, Vite + React + TypeScript di `frontend-customer/` dan `frontend-admin/`.
+- [x] Inisialisasi proyek Expo di `mobile-customer/`.
+- [x] Setup file konfigurasi environment (`.env.example`) untuk masing-masing modul.
+- [x] Konfigurasi koneksi Supabase (PostgreSQL & Storage S3-compatible).
+- [x] Setup linter & formatter (Laravel Pint / PHPStan, ESLint, Prettier).
 
-### Fase 2: Database Schema & Laravel Migrations
-- [ ] Migrasi pengaktifan ekstensi PostgreSQL: `btree_gist`, `citext`, `uuid-ossp`.
-- [ ] Migrasi tabel identitas & pengguna: `users`, `addresses`, `personal_access_tokens`, `sessions`.
-- [ ] Migrasi tabel katalog & inventaris: `categories`, `cameras`, `camera_images`, `camera_specifications`, `camera_units`, `unit_maintenances`.
-- [ ] Migrasi tabel booking & exclusion constraint:
+### Fase 2: Database Schema & Laravel Migrations - *SELESAI*
+- [x] Migrasi pengaktifan ekstensi PostgreSQL: `btree_gist`, `citext`, `uuid-ossp`.
+- [x] Migrasi tabel identitas & pengguna: `users`, `addresses`, `personal_access_tokens`, `sessions`.
+- [x] Migrasi tabel katalog & inventaris: `categories`, `cameras`, `camera_images`, `camera_specifications`, `camera_units`, `unit_maintenances`.
+- [x] Migrasi tabel booking & exclusion constraint:
   - `bookings` (dengan denormalisasi rentang & status)
   - `booking_items` (dengan generated column `total_days`)
   - `booking_item_units` (dengan `daterange` dan `EXCLUDE USING gist`)
   - `booking_status_histories`.
-- [ ] Migrasi tabel verifikasi & keuangan:
+- [x] Migrasi tabel verifikasi & keuangan:
   - `guarantee_document_types`, `booking_documents`
   - `payment_methods`, `payments`, `payment_proofs`
   - `invoices`, `penalties`.
-- [ ] Migrasi tabel operasional & interaksi:
+- [x] Migrasi tabel operasional & interaksi:
   - `fulfillments`, `returns`, `return_items`, `reviews`, `carts`, `cart_items`.
-- [ ] Migrasi tabel sistem & pelacakan: `notifications`, `device_tokens`, `settings`, `audit_logs`, `jobs`, `failed_jobs`.
-- [ ] Pembuatan Database Seeders untuk default role admin, kategori awal, jenis dokumen jaminan, metode pembayaran, dan default settings.
+- [x] Migrasi tabel sistem & pelacakan: `notifications`, `device_tokens`, `settings`, `audit_logs`, `jobs`, `failed_jobs`.
+- [x] Pembuatan Database Seeders untuk default role admin, kategori awal, jenis dokumen jaminan, metode pembayaran, dan default settings.
 
 ### Fase 3: Backend Authentication, Authorization & User Profile Core
 - [ ] Setup Laravel Sanctum untuk SPA Session (Web Customer & Admin) dan Bearer Token (Mobile).

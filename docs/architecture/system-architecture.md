@@ -1,7 +1,8 @@
 # System Architecture
 
 ## 1. Ikhtisar Arsitektur
-Camera Rental dibangun dengan pendekatan decoupled client-server terpusat. Backend Laravel REST API bertindak sebagai *single source of truth* untuk seluruh kalkulasi bisnis, transisi status, otorisasi, dan orkestrasi data.
+
+Camera Rental dibangun dengan pendekatan decoupled client-server terpusat. Backend Laravel REST API bertindak sebagai _single source of truth_ untuk seluruh kalkulasi bisnis, transisi status, otorisasi, dan orkestrasi data.
 
 ```mermaid
 flowchart LR
@@ -41,6 +42,7 @@ flowchart LR
 ```
 
 ## 2. Prinsip Pemisahan Sesi (Solusi K-01)
+
 1. **Customer Web:** Berjalan pada origin pelanggan (mis. `app.camerarental.com`). Menggunakan cookie session Laravel bawaan (`camerarental_session`).
 2. **Admin Dashboard:** Berjalan pada origin terpisah (mis. `admin.camerarental.com`). Menggunakan domain cookie terisolasi atau nama cookie berbeda (`admin_camerarental_session`) untuk mencegah penimpaan sesi pada browser yang sama.
 3. **Android Mobile:** Menggunakan Sanctum Personal Access Token (`Authorization: Bearer <token>`) yang disimpan di `Expo SecureStore`.

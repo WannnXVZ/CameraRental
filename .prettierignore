@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+.expo
+.next
+backend/vendor
+backend/storage
+backend/bootstrap/cache
+package-lock.json
+*.lock
+
