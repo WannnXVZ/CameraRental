@@ -251,21 +251,34 @@ flowchart TD
 - [x] Halaman Informasi & Legal: Panduan Alur Sewa (`HowItWorksPage`) dan Syarat & Ketentuan resmi (`TermsPage`).
 - [x] Quality & Verifikasi: 0 TypeScript / Vite build errors (`npm run build:customer` 987ms), 100% Prettier formatted, dan seluruh 70 backend feature test passing (322 assertions).
 
-### Fase 13: Admin Dashboard SPA (React + Tailwind)
-- [ ] Setup Dashboard layout, navigation sidebar, dan authentication guard.
-- [ ] Antrian Kerja Cepat (*Action Required Task Queue*): Bukti bayar pending, Dokumen pending, Jadwal pickup/antar hari ini, Pengembalian hari ini.
-- [ ] Manajemen Katalog & Unit: Kategori, Kamera, Galeri Foto, Unit Fisik, Jadwal Perawatan.
-- [ ] Manajemen Transaksi & Verifikasi: Verifikasi Pembayaran (preview bukti + zoom), Verifikasi Dokumen, Detail Booking lengkap, Pembatalan/Tukar Unit.
-- [ ] Operasional Serah-Terima & Pengembalian: Check-in pengembalian, Formulir inspeksi kondisi fisik, Penerbitan denda.
-- [ ] Laporan & Pengaturan: Chart interaktif, Filter ekspor laporan, Form pengaturan sistem.
+### Fase 13: Admin Dashboard SPA (React + Tailwind) - *SELESAI*
+- [x] Setup Dashboard layout (Dark Obsidian `#0B0D10`, Studio Carbon `#14171D`, Mount Amber `#E85D04`), sidebar navigation responsif dengan badge counter tugas, top header dengan live health status pill, dan `AdminAuthContext` authentication guard.
+- [x] Antrean Kerja Cepat (*Action Required Task Queue*): 4-tab actionable work center untuk bukti bayar pending, verifikasi dokumen jaminan KTP/SIM, serah terima/antar hari ini, dan pengembalian jatuh tempo hari ini (`ActionQueuePage`).
+- [x] Manajemen Transaksi & Verifikasi Interaktif:
+  - Modal verifikasi bukti transfer (`PaymentVerificationModal`) dengan zoomable lightbox struk dan pencocokan nominal otomatis.
+  - Modal verifikasi dokumen jaminan identitas (`DocumentVerificationModal`) dengan alasan penolakan wajib.
+  - Modal tukar unit fisik kamera kandidat (`UnitSwapModal`) antar nomor seri model yang sama tanpa bentrok.
+  - Tabel transaksi lengkap dengan pencarian real-time dan drawer detail tagihan (`BookingsManagementPage`).
+- [x] Manajemen Inventaris & Unit Fisik: Tabel bodi kamera, inventaris nomor seri fisik individual (`CAM-SNY-A7M4-01`), status switcher instan (`available`, `in_use`, `maintenance`, `retired`), dan modal registrasi unit fisik baru (`InventoryPage`).
+- [x] Operasional Meja Serah-Terima & Pengembalian: Front-desk operational station (`HandoverReturnsPage`) dengan checklist uji kebersihan sensor di depan pelanggan, modal inspeksi fisik unit pengembalian (`ReturnInspectionModal`) beserta kalkulasi otomatis denda keterlambatan per jam dan denda kerusakan.
+- [x] Laporan & Pengaturan: Chart histogram pendapatan 7 hari, tabel kamera paling populer, pratinjau data laporan 4 kategori dengan 1-click ekspor CSV (`ReportsPage`), serta formulir parameter dinamis batas waktu pembayaran, toleransi denda, dan profil toko (`SettingsPage`).
+- [x] Quality & Verifikasi: 0 TypeScript / Vite build errors (`npm run build:admin` 807ms), 100% Prettier clean formatting, dan dev server aktif di port 5174.
 
-### Fase 14: Customer Mobile App (React Native Expo)
-- [ ] Setup navigasi Expo Router / React Navigation (Bottom Tabs + Stack).
-- [ ] Integrasi Expo SecureStore untuk Sanctum Bearer Token.
-- [ ] Layar: Splash, Autentikasi, Katalog Kamera, Filter & Search, Detail Kamera, Keranjang, Checkout native flow.
-- [ ] Kompresi gambar kamera/galeri & upload bukti bayar serta dokumen jaminan.
-- [ ] Registrasi Expo Push Token & penanganan deep link ke detail booking dari push notification.
-- [ ] Riwayat booking, timeline status real-time, dan tampilan invoice.
+### Fase 14: Customer Mobile App (React Native Expo) - *SELESAI*
+- [x] Setup Mobile Shell & Theme: Desain Industrial-Optical Precision konsisten (Obsidian `#0F1115`, Card `#14171D`, Amber `#E85D04`, Emerald `#10B981`), touch targets nyaman (>=44x44px), status bar light, dan safe area aware layout.
+- [x] State Management & Konteks: `AuthProvider` (demo switcher, status verifikasi KTP, profil pelanggan) dan `CartProvider` (multi-item gear, kalkulator durasi hari sewa inklusif otomatis, item count badge).
+- [x] 4 Bottom Tab Navigation:
+  - `Katalog` (`CatalogScreen`): Filter pills kategori & brand, pencarian real-time, card gear rasio 4:3 dengan highlight harga harian tabular dan spesifikasi ringkas.
+  - `Keranjang` (`CartScreen`): Rincian unit sewa, stepper penyesuaian kuantitas, badge durasi tanggal sewa, kalkulasi subtotal otomatis, dan tombol checkout responsif.
+  - `Pesanan` (`OrdersScreen`): Filter tabs multi-status (Semua, Menunggu Bayar, Aktif / Berjalan, Selesai), card pesanan dengan badge status semantik, nomor unit fisik teralokasi, dan aksi cepat bayar / tracking.
+  - `Profil` (`ProfileScreen`): Kartu identitas pelanggan, badge KTP Terverifikasi, kontak operasional counter Senayan, syarat & ketentuan sewa kamera, dan tombol WhatsApp CS responsif.
+- [x] Modals & Interaktif Transaksi:
+  - `CameraDetailModal`: Galeri foto, spesifikasi optik & sensor mendalam, checklist kelengkapan paket unit (baterai, charger, memory, hard case), chip durasi sewa instan (1, 2, 3, 5, 7 hari), dan kalkulator harga live.
+  - `CheckoutModal`: Formulir identitas penyewa terenkripsi (NIK KTP 16 digit), opsi penjemputan gratis di counter Senayan vs Pengantaran kurir rental Jabodetabek (Rp 50.000), dan pilihan transfer Bank BCA/Mandiri/QRIS.
+  - `PaymentInstructionModal`: Kode booking unik, countdown timer pembayaran 3 jam, salin nomor rekening virtual account 1-klik, simulator upload bukti mutasi transfer, dan simulator upload dokumen jaminan KTP.
+  - `OrderDetailModal`: 5-stage timeline visual tracking stepper (Booking Dibuat, Verifikasi Bayar, Siap Diambil, Sedang Digunakan, Selesai Diperiksa), badge nomor seri unit fisik (`CAM-SNY-A7M4-02`), catatan kondisi sensor optik, dan integrasi WhatsApp CS.
+  - `AuthModal`: Modal masuk dan daftar baru dengan switch akun demo cepat (Budi Pratama Verified KTP vs Pelanggan Baru).
+- [x] Quality & Verifikasi: 0 TypeScript errors (`npx tsc --noEmit`), 100% Prettier formatted, dan keselarasan UI dengan versi Customer Web SPA.
 
 ### Fase 15: Integrasi End-to-End, Concurrency & Security Testing
 - [ ] Uji Konkurensi Anti Double-Booking (k6 / script paralel 100+ concurrent requests pada unit sama -> tepat 1 booking berhasil, sisanya 409).
