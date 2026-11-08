@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\Api\V1\Address\AddressController;
 use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
+use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\AdminHandoverController;
 use App\Http\Controllers\Api\V1\Admin\AdminInvoiceController;
+use App\Http\Controllers\Api\V1\Admin\AdminReportController;
 use App\Http\Controllers\Api\V1\Admin\AdminReturnController;
 use App\Http\Controllers\Api\V1\Admin\AdminReviewController;
+use App\Http\Controllers\Api\V1\Admin\AdminSettingController;
 use App\Http\Controllers\Api\V1\Admin\CameraController as AdminCameraController;
 use App\Http\Controllers\Api\V1\Admin\CameraUnitController as AdminCameraUnitController;
 use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
@@ -18,6 +21,7 @@ use App\Http\Controllers\Api\V1\Booking\PaymentController;
 use App\Http\Controllers\Api\V1\Cart\CartController;
 use App\Http\Controllers\Api\V1\Catalog\CameraController;
 use App\Http\Controllers\Api\V1\Catalog\CategoryController;
+use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Invoice\InvoiceController;
 use App\Http\Controllers\Api\V1\Notification\NotificationController;
 use App\Http\Controllers\Api\V1\Profile\DeviceTokenController;
@@ -65,6 +69,7 @@ Route::prefix('cameras')->group(function (): void {
 // Public Master Data for Bookings
 Route::get('/guarantee-document-types', [BookingDocumentController::class, 'types']);
 Route::get('/payment-methods', [PaymentController::class, 'methods']);
+Route::get('/health', [HealthController::class, 'check']);
 
 // ==========================================
 // 2. PROTECTED CUSTOMER ROUTES
@@ -198,5 +203,30 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::prefix('reviews')->group(function (): void {
         Route::get('/', [AdminReviewController::class, 'index']);
         Route::patch('/{id}/visibility', [AdminReviewController::class, 'toggleVisibility']);
+    });
+
+    // Analytics & Dashboard (Fase 11)
+    Route::prefix('dashboard')->group(function (): void {
+        Route::get('/summary', [AdminDashboardController::class, 'summary']);
+        Route::get('/revenue-chart', [AdminDashboardController::class, 'revenueChart']);
+        Route::get('/top-cameras', [AdminDashboardController::class, 'topCameras']);
+    });
+
+    // Reports & Exports (Fase 11)
+    Route::prefix('reports')->group(function (): void {
+        Route::get('/transactions', [AdminReportController::class, 'transactions']);
+        Route::get('/transactions/export', [AdminReportController::class, 'exportTransactions']);
+        Route::get('/revenue', [AdminReportController::class, 'revenue']);
+        Route::get('/revenue/export', [AdminReportController::class, 'exportRevenue']);
+        Route::get('/utilization', [AdminReportController::class, 'utilization']);
+        Route::get('/utilization/export', [AdminReportController::class, 'exportUtilization']);
+        Route::get('/penalties', [AdminReportController::class, 'penalties']);
+        Route::get('/penalties/export', [AdminReportController::class, 'exportPenalties']);
+    });
+
+    // System Settings (Fase 11)
+    Route::prefix('settings')->group(function (): void {
+        Route::get('/', [AdminSettingController::class, 'index']);
+        Route::patch('/', [AdminSettingController::class, 'update']);
     });
 });

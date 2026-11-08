@@ -27,6 +27,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Review> $reviews
+ * @property-read Collection<int, BookingItem> $bookingItems
+ * @property-read Collection<int, CameraUnit> $units
+ * @property-read int|null $booking_items_count
+ * @property-read int|null $total_rental_days
  */
 class Camera extends Model
 {
@@ -102,5 +106,13 @@ class Camera extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    /**
+     * @return HasMany<BookingItem, $this>
+     */
+    public function bookingItems(): HasMany
+    {
+        return $this->hasMany(BookingItem::class);
     }
 }

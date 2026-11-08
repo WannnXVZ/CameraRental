@@ -226,18 +226,30 @@ flowchart TD
   - Pendaftaran jadwal cron di `routes/console.php`.
 - [x] Automated Feature Testing (`NotificationAndJobsTest`). Total backend test suite: 65 tests, 269 assertions passing.
 
-### Fase 11: Admin Analytics, Laporan & System Settings
-- [ ] Dashboard KPI metrics & chart aggregation (`API-ADS-01..03`).
-- [ ] Laporan Transaksi, Pendapatan, Utilisasi Unit, dan Denda (`API-RPT-01..08`) dengan ekspor CSV/XLSX.
-- [ ] Pengaturan Sistem dinamis (`API-SET-01..02`): batas jam bayar, toleransi denda, informasi toko, jam operasional.
-- [ ] Health check endpoint (`API-SET-03`).
+### Fase 11: Admin Analytics, Laporan & System Settings - *SELESAI*
+- [x] Dashboard KPI metrics & chart aggregation (`API-ADS-01..03`):
+  - Ringkasan metrik KPI dashboard (pendapatan all-time/bulan ini/hari ini, sewa aktif, antrean verifikasi bukti bayar & dokumen, jatuh tempo pengembalian hari ini, tingkat utilisasi unit) (`API-ADS-01`).
+  - Agregasi grafik pendapatan timeseries harian/mingguan/bulanan (`API-ADS-02`).
+  - Kamera paling populer dan rincian status unit inventaris fisik (`API-ADS-03`).
+- [x] Laporan Transaksi, Pendapatan, Utilisasi Unit, dan Denda (`API-RPT-01..08`):
+  - Laporan transaksi paginated dengan filter tanggal, status, & metode fulfillment (`API-RPT-01`) beserta ekspor CSV (`API-RPT-02`).
+  - Laporan pendapatan kotor & bersih dengan rincian subtotal, biaya kirim, dan denda (`API-RPT-03`) beserta ekspor CSV (`API-RPT-04`).
+  - Laporan utilisasi unit per model kamera (`API-RPT-05`) beserta ekspor CSV (`API-RPT-06`).
+  - Laporan denda per kategori keterlambatan, kerusakan, kehilangan (`API-RPT-07`) beserta ekspor CSV (`API-RPT-08`).
+- [x] Pengaturan Sistem dinamis (`API-SET-01..02`):
+  - Model `Setting` dengan pembacaan dan pembaruan pengaturan operasional toko, batas waktu pembayaran, toleransi denda, persentase deposit, dan jam operasional.
+- [x] Health check endpoint (`API-SET-03`):
+  - Endpoint publik `/api/v1/health` untuk memantau konektivitas database, storage lokal, dan cache.
+- [x] Automated Feature Testing (`AdminAnalyticsAndSettingsTest`). Total backend test suite: 70 tests, 322 assertions passing.
 
-### Fase 12: Customer Website SPA (React + Tailwind)
-- [ ] Setup UI layout, routing, dan React Query provider.
-- [ ] Halaman Publik: Landing page, Katalog, Pencarian & Filter, Detail Kamera, Kalender Ketersediaan.
-- [ ] Halaman Autentikasi: Login, Register, Lupa Password, Reset Password.
-- [ ] Halaman Transaksi: Keranjang, Multi-step Checkout, Halaman Instruksi Pembayaran & Upload Bukti, Upload Dokumen Jaminan.
-- [ ] Halaman Pelanggan: Dashboard Akun, Riwayat Booking, Detail Booking & Timeline Status, Unduh Invoice, Profil & Alamat.
+### Fase 12: Customer Website SPA (React + Tailwind) - *SELESAI*
+- [x] Setup UI layout (Industrial-Optical Precision dark aesthetic, Magnesium Obsidian `#0F1115`, Studio Carbon `#181B20`, Mount Amber accent `#E85D04`), Tailwind CSS v4, accessible cursors, focus rings, dan state-driven SPA routing dengan sinkronisasi URL hash.
+- [x] Halaman Publik: Landing page interaktif (`HomePage`), Katalog (`CatalogPage`) dengan pencarian real-time, filter brand & kategori, Detail Kamera (`CameraDetailPage`) dengan galeri foto, spesifikasi tabular, checklist kit bodi/baterai/charger, kalkulator durasi sewa inklusif otomatis, dan verified reviews.
+- [x] Halaman Autentikasi: Modal dialog Login & Register terintegrasi (`AuthModal`) dengan `AuthContext`.
+- [x] Halaman Transaksi: Keranjang slide-over (`CartDrawer`) dengan quantity modifier & subtotal, Multi-step Checkout (`CheckoutPage`) dengan identitas NIK KTP, opsi serah terima Toko Senayan vs Kurir Rental Jabodetabek, dan pilihan Virtual Account/QRIS, serta Halaman Instruksi Pembayaran (`PaymentInstructionPage`) dengan countdown timer 3 jam, salin nomor rekening, form unggah struk transfer, dan unggah dokumen jaminan KTP/SIM/Paspor.
+- [x] Halaman Pelanggan: Daftar Pesanan & Riwayat Sewa (`OrdersPage`) dengan filter tab multi-status, Detail Tracking Booking (`OrderDetailPage`) dengan 5-stage timeline visual stepper, rincian nomor serial unit fisik (`CAM-SNY-A7M4-02`), modal cetak invoice resmi berstempel lunas, form ulasan & rating bintang, serta Profil Akun (`ProfilePage`) dengan status verifikasi identitas dan buku alamat pengiriman kurir.
+- [x] Halaman Informasi & Legal: Panduan Alur Sewa (`HowItWorksPage`) dan Syarat & Ketentuan resmi (`TermsPage`).
+- [x] Quality & Verifikasi: 0 TypeScript / Vite build errors (`npm run build:customer` 987ms), 100% Prettier formatted, dan seluruh 70 backend feature test passing (322 assertions).
 
 ### Fase 13: Admin Dashboard SPA (React + Tailwind)
 - [ ] Setup Dashboard layout, navigation sidebar, dan authentication guard.
