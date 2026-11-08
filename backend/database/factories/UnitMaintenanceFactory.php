@@ -26,4 +26,3 @@ class UnitMaintenanceFactory extends Factory
         ];
     }
 }
-

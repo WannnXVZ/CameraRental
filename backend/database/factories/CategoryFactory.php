@@ -26,4 +26,3 @@ class CategoryFactory extends Factory
         ];
     }
 }
-

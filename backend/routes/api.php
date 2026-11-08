@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Address\AddressController;
+use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
 use App\Http\Controllers\Api\V1\Admin\CameraController as AdminCameraController;
 use App\Http\Controllers\Api\V1\Admin\CameraUnitController as AdminCameraUnitController;
 use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\V1\Admin\UnitMaintenanceController as AdminUnitMaintenanceController;
 use App\Http\Controllers\Api\V1\Auth\AdminAuthController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Booking\BookingController;
+use App\Http\Controllers\Api\V1\Booking\BookingDocumentController;
+use App\Http\Controllers\Api\V1\Booking\PaymentController;
+use App\Http\Controllers\Api\V1\Cart\CartController;
 use App\Http\Controllers\Api\V1\Catalog\CameraController;
 use App\Http\Controllers\Api\V1\Catalog\CategoryController;
 use App\Http\Controllers\Api\V1\Profile\DeviceTokenController;
@@ -49,6 +54,10 @@ Route::prefix('cameras')->group(function (): void {
     Route::get('/{slug}/availability', [CameraController::class, 'availability']);
 });
 
+// Public Master Data for Bookings
+Route::get('/guarantee-document-types', [BookingDocumentController::class, 'types']);
+Route::get('/payment-methods', [PaymentController::class, 'methods']);
+
 // ==========================================
 // 2. PROTECTED CUSTOMER ROUTES
 // ==========================================
@@ -72,6 +81,31 @@ Route::middleware(['auth:sanctum', 'role:customer'])->group(function (): void {
     // Customer Address Book
     Route::apiResource('addresses', AddressController::class);
     Route::post('/addresses/{address}/set-primary', [AddressController::class, 'setPrimary']);
+
+    // Shopping Cart
+    Route::prefix('cart')->group(function (): void {
+        Route::get('/', [CartController::class, 'index']);
+        Route::post('/items', [CartController::class, 'store']);
+        Route::match(['put', 'patch'], '/items/{itemId}', [CartController::class, 'update']);
+        Route::delete('/items/{itemId}', [CartController::class, 'destroy']);
+        Route::delete('/', [CartController::class, 'clear']);
+    });
+
+    // Bookings & Orders
+    Route::prefix('bookings')->group(function (): void {
+        Route::post('/preview', [BookingController::class, 'preview']);
+        Route::post('/', [BookingController::class, 'store']);
+        Route::get('/', [BookingController::class, 'index']);
+        Route::get('/{id}', [BookingController::class, 'show']);
+        Route::post('/{id}/cancel', [BookingController::class, 'cancel']);
+
+        // Booking Guarantee Documents
+        Route::get('/{id}/documents', [BookingDocumentController::class, 'index']);
+        Route::post('/{id}/documents', [BookingDocumentController::class, 'store']);
+
+        // Booking Payment Proof
+        Route::post('/{id}/payment-proof', [PaymentController::class, 'uploadProof']);
+    });
 });
 
 // ==========================================
@@ -103,4 +137,10 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::post('/units/{unit}/maintenances', [AdminUnitMaintenanceController::class, 'store']);
     Route::match(['put', 'patch'], '/maintenances/{maintenance}', [AdminUnitMaintenanceController::class, 'update']);
     Route::delete('/maintenances/{maintenance}', [AdminUnitMaintenanceController::class, 'destroy']);
+
+    // Bookings & Transactions Management
+    Route::get('/bookings', [AdminBookingController::class, 'index']);
+    Route::get('/bookings/{id}', [AdminBookingController::class, 'show']);
+    Route::post('/booking-documents/{document}/verify', [AdminBookingController::class, 'verifyDocument']);
+    Route::post('/payments/{payment}/verify', [AdminBookingController::class, 'verifyPayment']);
 });

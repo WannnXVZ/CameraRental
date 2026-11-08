@@ -51,4 +51,3 @@ class CategoryController extends Controller
         ]);
     }
 }
-

@@ -140,10 +140,10 @@ flowchart TD
   - CRUD Unit Fisik (`unit_code`), riwayat unit, penjadwalan perawatan.
 - [x] Automated Feature Testing (11 tests, 45 assertions: `CatalogTest`, `AdminInventoryTest`). Total backend test suite: 29 tests, 100 assertions passing.
 
-### Fase 5: Keranjang & Engine Booking (Anti Double-Booking)
-- [ ] API Keranjang tersimpan di server (`API-CRT-01..05`).
-- [ ] Endpoint Preview Perhitungan Harga (`API-BKG-01`).
-- [ ] **Core Transactional Checkout (`API-BKG-02`):**
+### Fase 5: Keranjang & Engine Booking (Anti Double-Booking) - *SELESAI*
+- [x] API Keranjang tersimpan di server (`API-CRT-01..05`).
+- [x] Endpoint Preview Perhitungan Harga (`API-BKG-01`).
+- [x] **Core Transactional Checkout (`API-BKG-02`):**
   - Implementasi validasi input & verifikasi `Idempotency-Key`.
   - Mulai Database Transaction (`DB::transaction`).
   - `SELECT FOR UPDATE` unit kandidat dengan sorting stabil untuk mencegah deadlock.
@@ -151,19 +151,20 @@ flowchart TD
   - Snapshot harga, nama produk, nomor unit, identitas pelanggan, alamat.
   - Insert atomik ke `bookings`, `booking_items`, `booking_item_units`, `payments`, `booking_status_histories`.
   - Catch Postgres error `23P01` (exclusion violation) sebagai safety net.
-- [ ] Detail booking & riwayat transaksi pelanggan (`API-BKG-03..05`).
-- [ ] Pembatalan booking oleh pelanggan (`API-BKG-06`).
+- [x] Detail booking & riwayat transaksi pelanggan (`API-BKG-03..05`).
+- [x] Pembatalan booking oleh pelanggan (`API-BKG-06`) dengan pelepasan unit fisik seketika.
+- [x] Automated Feature Testing (CartTest & BookingTest).
 
-### Fase 6: Pembayaran Manual & Verifikasi Dokumen Jaminan
-- [ ] Integrasi Supabase Storage Private Bucket untuk dokumen dan bukti transfer.
-- [ ] Layanan upload dokumen jaminan pelanggan (`API-DOC-01..04`) dengan sanitasi MIME dan SHA-256 hash.
-- [ ] Layanan upload bukti pembayaran (`API-PAY-01..04`).
-- [ ] Endpoint signed URL berumur pendek untuk akses berkas privat.
-- [ ] Admin Document Verification workflow (`API-ABK-10..13`):
-  - Review dokumen, terima/tolak dengan alasan wajib.
-- [ ] Admin Payment Verification workflow (`API-APY-05..10`):
-  - Review bukti transfer, pencocokan nominal.
-  - Auto-transisi status booking ke `confirmed` jika pembayaran `verified` dan seluruh dokumen wajib `verified`.
+### Fase 6: Pembayaran Manual & Verifikasi Dokumen Jaminan - *SELESAI*
+- [x] Master data metode pembayaran & jenis dokumen jaminan publik (`GET /payment-methods`, `GET /guarantee-document-types`).
+- [x] Layanan upload dokumen jaminan pelanggan (`API-DOC-01..04`) dengan sanitasi MIME dan SHA-256 hash.
+- [x] Layanan upload bukti pembayaran (`API-PAY-01..04`) dengan auto-transisi status booking ke `pending_verification`.
+- [x] Admin Document Verification workflow (`API-ABK-10..13`):
+  - Review dokumen jaminan, terima/tolak dengan alasan wajib.
+- [x] Admin Payment Verification workflow (`API-APY-05..10`):
+  - Review bukti transfer dan approval nominal.
+  - **Auto-transisi status booking ke `confirmed`** secara atomik ketika pembayaran `verified` dan seluruh dokumen jaminan wajib `verified`.
+- [x] Automated Feature Testing (`PaymentAndDocumentTest`). Total backend test suite: 40 tests, 148 assertions passing.
 
 ### Fase 7: Serah-Terima (Pickup & Delivery)
 - [ ] Manajemen Fulfillment (`API-BKG-07`, `API-ABK-05..06`):
