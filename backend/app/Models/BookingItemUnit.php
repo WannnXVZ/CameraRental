@@ -21,6 +21,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $returned_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read BookingItem $bookingItem
+ * @property-read CameraUnit $cameraUnit
  */
 class BookingItemUnit extends Model
 {
@@ -47,6 +49,14 @@ class BookingItemUnit extends Model
             'handed_over_at' => 'datetime',
             'returned_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @return BelongsTo<BookingItem, $this>
+     */
+    public function bookingItem(): BelongsTo
+    {
+        return $this->belongsTo(BookingItem::class);
     }
 
     /**

@@ -166,27 +166,28 @@ flowchart TD
   - **Auto-transisi status booking ke `confirmed`** secara atomik ketika pembayaran `verified` dan seluruh dokumen jaminan wajib `verified`.
 - [x] Automated Feature Testing (`PaymentAndDocumentTest`). Total backend test suite: 40 tests, 148 assertions passing.
 
-### Fase 7: Serah-Terima (Pickup & Delivery)
-- [ ] Manajemen Fulfillment (`API-BKG-07`, `API-ABK-05..06`):
-  - Penjadwalan serah-terima (ambil sendiri vs antar kurir).
-  - Penugasan kurir dan pencatatan biaya pengantaran snapshot.
-- [ ] Operasional Handover (`API-ABK-05`):
-  - Pencatatan kondisi fisik awal unit.
-  - Opsi tukar unit pengganti sejenis sebelum serah-terima (`API-ABK-04`).
-  - Transisi booking dari `confirmed` ke `ongoing`.
+### Fase 7: Serah-Terima (Pickup & Delivery) - *SELESAI*
+- [x] Manajemen Fulfillment (`API-BKG-07`, `API-ABK-06`):
+  - Penjadwalan serah-terima (pickup counter vs delivery kurir).
+  - Penugasan kurir dan pencatatan snapshot alamat delivery.
+- [x] Operasional Handover (`API-ABK-04..05`):
+  - Opsi penukaran unit fisik pengganti sejenis sebelum serah-terima dengan validasi ketersediaan dan pencatatan status history (`API-ABK-04`).
+  - Konfirmasi serah-terima fisik, pencatatan kondisi awal, upload bukti serah-terima, dan transisi booking dari `confirmed` ke `ongoing` (`API-ABK-05`).
+- [x] Automated Feature Testing (`HandoverTest`).
 
-### Fase 8: Pengembalian, Pemeriksaan Kondisi & Denda
-- [ ] Alur Pengembalian Barang (`API-RTN-01..02`, `API-ARN-01..03`):
-  - Penerimaan unit kembali per item booking.
-  - Transisi status pengembalian (`pending` -> `inspecting`).
-- [ ] Pemeriksaan Kondisi Unit (`API-ARN-04..06`):
-  - Checklist inspeksi fisik (kondisi: `good`, `damaged`, `lost`).
-  - Perhitungan otomatis keterlambatan (`late_days`).
-  - Pembaruan otomatis status operasional unit jika rusak/hilang.
-- [ ] Manajemen Denda (`API-ARN-07..11`):
-  - Pencatatan denda terlambat, kerusakan, atau kehilangan.
-  - Transisi denda (`unpaid`, `paid`, `waived`).
-  - Pelepasan alokasi unit (`released_at = now()`) dan transisi booking ke `completed` setelah seluruh unit selesai diperiksa.
+### Fase 8: Pengembalian, Pemeriksaan Kondisi & Denda - *SELESAI*
+- [x] Alur Pengembalian Barang (`API-ARN-01..03`):
+  - Pencatatan penerimaan fisik barang di counter/kurir.
+  - Transisi status pengembalian ke `inspecting`.
+- [x] Pemeriksaan Kondisi Unit (`API-ARN-04..06`):
+  - Formulir inspeksi fisik per unit (kondisi: `good`, `damaged`, `lost`).
+  - Perhitungan otomatis hari keterlambatan (`late_days = ceil(diff/24)`).
+  - Pembaruan otomatis status operasional unit fisik menjadi `damaged` atau `lost`.
+  - Pelepasan alokasi unit fisik (`released_at = now()`) dan transisi booking ke `completed` setelah seluruh unit tuntas diinspeksi.
+- [x] Manajemen Denda (`API-ARN-07..11`):
+  - Pembuatan denda otomatis (keterlambatan, kerusakan, kehilangan).
+  - Manajemen status denda oleh admin (`unpaid`, `paid`, `waived`).
+- [x] Automated Feature Testing (`ReturnAndPenaltyTest`). Total backend test suite: 54 tests, 208 assertions passing.
 
 ### Fase 9: Invoicing PDF, Review & Rating
 - [ ] Invoicing Engine (`API-INV-01..03`, `API-APY-11..14`):

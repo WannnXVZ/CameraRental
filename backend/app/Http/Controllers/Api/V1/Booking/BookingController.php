@@ -107,6 +107,9 @@ class BookingController extends Controller
                 'payment.proofs',
                 'documents.guaranteeDocumentType',
                 'statusHistories',
+                'fulfillments',
+                'rentalReturn.items',
+                'penalties',
             ])
             ->find($id);
 

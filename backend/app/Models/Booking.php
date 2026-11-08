@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -37,6 +38,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Payment|null $payment
+ * @property-read RentalReturn|null $rentalReturn
+ * @property-read Fulfillment|null $outboundFulfillment
+ * @property-read Collection<int, Fulfillment> $fulfillments
+ * @property-read Collection<int, Penalty> $penalties
  */
 class Booking extends Model
 {
@@ -122,5 +127,40 @@ class Booking extends Model
     public function statusHistories(): HasMany
     {
         return $this->hasMany(BookingStatusHistory::class);
+    }
+
+    /**
+     * @return HasMany<Fulfillment, $this>
+     */
+    public function fulfillments(): HasMany
+    {
+        return $this->hasMany(Fulfillment::class);
+    }
+
+    /**
+     * @return HasOne<Fulfillment, $this>
+     */
+    public function outboundFulfillment(): HasOne
+    {
+        /** @var HasOne<Fulfillment, $this> $relation */
+        $relation = $this->hasOne(Fulfillment::class)->where('direction', 'outbound');
+
+        return $relation;
+    }
+
+    /**
+     * @return HasOne<RentalReturn, $this>
+     */
+    public function rentalReturn(): HasOne
+    {
+        return $this->hasOne(RentalReturn::class);
+    }
+
+    /**
+     * @return HasMany<Penalty, $this>
+     */
+    public function penalties(): HasMany
+    {
+        return $this->hasMany(Penalty::class);
     }
 }

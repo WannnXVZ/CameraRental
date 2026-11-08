@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\V1\Address\AddressController;
 use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
+use App\Http\Controllers\Api\V1\Admin\AdminHandoverController;
+use App\Http\Controllers\Api\V1\Admin\AdminReturnController;
 use App\Http\Controllers\Api\V1\Admin\CameraController as AdminCameraController;
 use App\Http\Controllers\Api\V1\Admin\CameraUnitController as AdminCameraUnitController;
 use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
@@ -143,4 +145,16 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::get('/bookings/{id}', [AdminBookingController::class, 'show']);
     Route::post('/booking-documents/{document}/verify', [AdminBookingController::class, 'verifyDocument']);
     Route::post('/payments/{payment}/verify', [AdminBookingController::class, 'verifyPayment']);
+
+    // Handover & Outbound Fulfillment (Fase 7)
+    Route::post('/bookings/{id}/fulfillment/schedule', [AdminHandoverController::class, 'schedule']);
+    Route::post('/bookings/{id}/handover/swap-unit', [AdminHandoverController::class, 'swap']);
+    Route::post('/bookings/{id}/handover/complete', [AdminHandoverController::class, 'complete']);
+
+    // Returns, Condition Inspection & Penalties (Fase 8)
+    Route::post('/bookings/{id}/returns/receive', [AdminReturnController::class, 'receive']);
+    Route::post('/bookings/{id}/returns/inspect', [AdminReturnController::class, 'inspectItem']);
+    Route::post('/bookings/{id}/returns/complete', [AdminReturnController::class, 'complete']);
+    Route::get('/bookings/{id}/penalties', [AdminReturnController::class, 'listPenalties']);
+    Route::patch('/penalties/{penalty}', [AdminReturnController::class, 'updatePenalty']);
 });
