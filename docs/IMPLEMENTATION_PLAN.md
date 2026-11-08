@@ -189,26 +189,42 @@ flowchart TD
   - Manajemen status denda oleh admin (`unpaid`, `paid`, `waived`).
 - [x] Automated Feature Testing (`ReturnAndPenaltyTest`). Total backend test suite: 54 tests, 208 assertions passing.
 
-### Fase 9: Invoicing PDF, Review & Rating
-- [ ] Invoicing Engine (`API-INV-01..03`, `API-APY-11..14`):
-  - Penomoran invoice sekuensial unik (`INV/YYYY/MM/XXXX`).
-  - Snapshot detail tagihan sewa dan denda.
-  - Background Job generate PDF invoice.
-- [ ] Modul Ulasan Pelanggan (`API-REV-01..03`, `API-ARN-12..13`):
-  - Ulasan rating 1-5 bintang & komentar per item booking selesai.
-  - Moderasi visibilitas ulasan oleh admin.
+### Fase 9: Invoicing PDF, Review & Rating - *SELESAI*
+- [x] Invoicing Engine (`API-INV-01..03`, `API-APY-11..14`):
+  - Penomoran invoice sekuensial unik format `INV/YYYY/MM/XXXX`.
+  - Snapshot detail item sewa, alamat, biaya kirim, tagihan denda, dan total akhir.
+  - Background Job generate PDF invoice dengan template Blade dan DomPDF (`GenerateInvoicePdfJob`).
+  - Unduh PDF invoice untuk pelanggan dan admin.
+  - Fitur pembatalan (*void invoice*) dengan pencatatan alasan wajib.
+- [x] Modul Ulasan Pelanggan (`API-REV-01..03`, `API-ARN-12..13`):
+  - Endpoint publik ulasan per kamera beserta agregasi rating rata-rata (`API-REV-01`).
+  - Pembuatan ulasan rating 1-5 bintang & komentar per item booking berstatus `completed` (`API-REV-02`).
+  - Riwayat ulasan pelanggan (`API-REV-03`).
+  - Moderasi visibilitas ulasan oleh admin (`API-ARN-12..13`).
+- [x] Automated Feature Testing (`InvoiceAndReviewTest`).
 
-### Fase 10: Notifikasi (Push/Email/In-App) & Background Jobs
-- [ ] In-App Notification System berbasis tabel `notifications` (`API-NTF-01..04`).
-- [ ] Integrasi Resend / SMTP untuk email transaksional:
-  - Template email: Booking Baru, Pembayaran Diterima/Ditolak, Dokumen Ditolak, Booking Confirmed, Invoice.
-- [ ] Integrasi Expo Push Notification service untuk Android.
-- [ ] Implementasi Scheduler Jobs (Cron):
-  - `JOB-01`: Auto-expire booking `pending_payment` yang lewat `expires_at` (menit).
-  - `JOB-02`: Pengingat batas waktu pembayaran (15 menit).
-  - `JOB-03`: Pengingat jadwal serah-terima H-1 dan Hari H.
-  - `JOB-04`: Pengingat batas pengembalian dan deteksi keterlambatan.
-  - `JOB-05`: Pembersihan token usang dan file kedaluwarsa.
+### Fase 10: Notifikasi (Push/Email/In-App) & Background Jobs - *SELESAI*
+- [x] In-App Notification System berbasis tabel `notifications` (`API-NTF-01..04`):
+  - Daftar notifikasi pelanggan paginated dengan filter unread (`API-NTF-01`).
+  - Counter badge notifikasi belum dibaca (`API-NTF-02`).
+  - Tandai satu notifikasi telah dibaca (`API-NTF-03`).
+  - Tandai seluruh notifikasi telah dibaca (`API-NTF-04`).
+- [x] Email Transaksional & Expo Push Notification:
+  - Notifikasi Booking Dibuat (`BookingCreatedNotification`).
+  - Notifikasi Pembayaran Terverifikasi (`PaymentVerifiedNotification`).
+  - Notifikasi Pembayaran Ditolak (`PaymentRejectedNotification`).
+  - Notifikasi Dokumen Ditolak (`DocumentRejectedNotification`).
+  - Notifikasi Booking Terkonfirmasi (`BookingConfirmedNotification`).
+  - Notifikasi Invoice Diterbitkan (`InvoiceIssuedNotification`).
+  - Service pengiriman Expo Push Notification untuk mobile Android (`ExpoPushService`).
+- [x] Implementasi Scheduler Jobs (Cron Console Commands):
+  - `JOB-01`: Auto-expire booking `pending_payment` lewat `expires_at` dan pelepasan alokasi unit fisik (`booking:expire-pending`).
+  - `JOB-02`: Pengingat batas waktu pembayaran untuk booking yang mendekati batas expired (`booking:remind-payment`).
+  - `JOB-03`: Pengingat jadwal serah-terima unit H-1 dan Hari H (`booking:remind-handover`).
+  - `JOB-04`: Pengingat batas pengembalian dan deteksi keterlambatan pesanan ongoing (`booking:check-overdue`).
+  - `JOB-05`: Pembersihan device tokens usang (> 90 hari) dan file sementara (`system:cleanup`).
+  - Pendaftaran jadwal cron di `routes/console.php`.
+- [x] Automated Feature Testing (`NotificationAndJobsTest`). Total backend test suite: 65 tests, 269 assertions passing.
 
 ### Fase 11: Admin Analytics, Laporan & System Settings
 - [ ] Dashboard KPI metrics & chart aggregation (`API-ADS-01..03`).

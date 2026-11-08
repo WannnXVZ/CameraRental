@@ -37,11 +37,15 @@ use Illuminate\Support\Carbon;
  * @property string|null $idempotency_key
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read User $user
+ * @property-read Collection<int, BookingItem> $items
  * @property-read Payment|null $payment
  * @property-read RentalReturn|null $rentalReturn
  * @property-read Fulfillment|null $outboundFulfillment
+ * @property-read Invoice|null $invoice
  * @property-read Collection<int, Fulfillment> $fulfillments
  * @property-read Collection<int, Penalty> $penalties
+ * @property-read Collection<int, Invoice> $invoices
  */
 class Booking extends Model
 {
@@ -162,5 +166,21 @@ class Booking extends Model
     public function penalties(): HasMany
     {
         return $this->hasMany(Penalty::class);
+    }
+
+    /**
+     * @return HasMany<Invoice, $this>
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * @return HasOne<Invoice, $this>
+     */
+    public function invoice(): HasOne
+    {
+        return $this->hasOne(Invoice::class)->latestOfMany();
     }
 }

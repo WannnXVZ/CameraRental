@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -22,6 +24,10 @@ use Illuminate\Support\Carbon;
  * @property float $subtotal
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read Review|null $review
+ * @property-read Booking $booking
+ * @property-read Camera $camera
+ * @property-read Collection<int, BookingItemUnit> $itemUnits
  */
 class BookingItem extends Model
 {
@@ -73,5 +79,13 @@ class BookingItem extends Model
     public function itemUnits(): HasMany
     {
         return $this->hasMany(BookingItemUnit::class);
+    }
+
+    /**
+     * @return HasOne<Review, $this>
+     */
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class);
     }
 }

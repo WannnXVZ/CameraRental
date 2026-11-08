@@ -3,7 +3,9 @@
 use App\Http\Controllers\Api\V1\Address\AddressController;
 use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
 use App\Http\Controllers\Api\V1\Admin\AdminHandoverController;
+use App\Http\Controllers\Api\V1\Admin\AdminInvoiceController;
 use App\Http\Controllers\Api\V1\Admin\AdminReturnController;
+use App\Http\Controllers\Api\V1\Admin\AdminReviewController;
 use App\Http\Controllers\Api\V1\Admin\CameraController as AdminCameraController;
 use App\Http\Controllers\Api\V1\Admin\CameraUnitController as AdminCameraUnitController;
 use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
@@ -16,8 +18,11 @@ use App\Http\Controllers\Api\V1\Booking\PaymentController;
 use App\Http\Controllers\Api\V1\Cart\CartController;
 use App\Http\Controllers\Api\V1\Catalog\CameraController;
 use App\Http\Controllers\Api\V1\Catalog\CategoryController;
+use App\Http\Controllers\Api\V1\Invoice\InvoiceController;
+use App\Http\Controllers\Api\V1\Notification\NotificationController;
 use App\Http\Controllers\Api\V1\Profile\DeviceTokenController;
 use App\Http\Controllers\Api\V1\Profile\ProfileController;
+use App\Http\Controllers\Api\V1\Review\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -54,6 +59,7 @@ Route::prefix('cameras')->group(function (): void {
     Route::get('/', [CameraController::class, 'index']);
     Route::get('/{slug}', [CameraController::class, 'show']);
     Route::get('/{slug}/availability', [CameraController::class, 'availability']);
+    Route::get('/{slug}/reviews', [ReviewController::class, 'indexByCamera']);
 });
 
 // Public Master Data for Bookings
@@ -107,6 +113,27 @@ Route::middleware(['auth:sanctum', 'role:customer'])->group(function (): void {
 
         // Booking Payment Proof
         Route::post('/{id}/payment-proof', [PaymentController::class, 'uploadProof']);
+
+        // Item Reviews
+        Route::post('/{id}/items/{itemId}/reviews', [ReviewController::class, 'store']);
+    });
+
+    // Customer Invoices (Fase 9)
+    Route::prefix('invoices')->group(function (): void {
+        Route::get('/', [InvoiceController::class, 'index']);
+        Route::get('/{id}', [InvoiceController::class, 'show']);
+        Route::get('/{id}/download', [InvoiceController::class, 'download']);
+    });
+
+    // Customer Reviews (Fase 9)
+    Route::get('/reviews/my', [ReviewController::class, 'myReviews']);
+
+    // In-App Notifications (Fase 10)
+    Route::prefix('notifications')->group(function (): void {
+        Route::get('/', [NotificationController::class, 'index']);
+        Route::get('/unread-count', [NotificationController::class, 'unreadCount']);
+        Route::patch('/{id}/read', [NotificationController::class, 'markAsRead']);
+        Route::post('/mark-all-read', [NotificationController::class, 'markAllAsRead']);
     });
 });
 
@@ -157,4 +184,19 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::post('/bookings/{id}/returns/complete', [AdminReturnController::class, 'complete']);
     Route::get('/bookings/{id}/penalties', [AdminReturnController::class, 'listPenalties']);
     Route::patch('/penalties/{penalty}', [AdminReturnController::class, 'updatePenalty']);
+
+    // Invoices Management (Fase 9)
+    Route::prefix('invoices')->group(function (): void {
+        Route::get('/', [AdminInvoiceController::class, 'index']);
+        Route::get('/{id}', [AdminInvoiceController::class, 'show']);
+        Route::post('/{id}/void', [AdminInvoiceController::class, 'void']);
+        Route::get('/{id}/download', [AdminInvoiceController::class, 'download']);
+    });
+    Route::post('/bookings/{id}/invoices/generate', [AdminInvoiceController::class, 'generate']);
+
+    // Reviews Moderation (Fase 9)
+    Route::prefix('reviews')->group(function (): void {
+        Route::get('/', [AdminReviewController::class, 'index']);
+        Route::patch('/{id}/visibility', [AdminReviewController::class, 'toggleVisibility']);
+    });
 });
