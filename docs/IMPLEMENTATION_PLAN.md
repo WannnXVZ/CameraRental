@@ -280,12 +280,25 @@ flowchart TD
   - `AuthModal`: Modal masuk dan daftar baru dengan switch akun demo cepat (Budi Pratama Verified KTP vs Pelanggan Baru).
 - [x] Quality & Verifikasi: 0 TypeScript errors (`npx tsc --noEmit`), 100% Prettier formatted, dan keselarasan UI dengan versi Customer Web SPA.
 
-### Fase 15: Integrasi End-to-End, Concurrency & Security Testing
-- [ ] Uji Konkurensi Anti Double-Booking (k6 / script paralel 100+ concurrent requests pada unit sama -> tepat 1 booking berhasil, sisanya 409).
-- [ ] Uji Otorisasi & Pencegahan IDOR (Customer A tidak boleh membaca/mengubah booking Customer B).
-- [ ] Uji Rate Limiting (Brute-force protection pada login & reset password).
-- [ ] Uji Transaksi Failure & Database Rollback (Simulasi error di tengah checkout -> 0 data parsial tersisa).
-- [ ] Uji Alur Lengkap: Guest -> Register -> Booking Multi-item -> Upload Dokumen & Bukti -> Verifikasi Admin -> Serah-terima -> Pengembalian & Denda -> Selesai -> Ulasan.
+### Fase 15: Integrasi End-to-End, Concurrency & Security Testing - *SELESAI*
+- [x] Uji Konkurensi Anti Double-Booking (`ConcurrencyTest` & `ConcurrencyStressTest`):
+  - Uji alokasi unit tunggal dengan 20 & 100 concurrent requests paralel: tepat 1 booking berhasil (HTTP 201), seluruh request berlebih ditolak dengan HTTP 409 Conflict tanpa race condition.
+  - Verifikasi invariant database: Tepat 1 baris booking dan 1 alokasi fisik aktif di tabel `booking_item_units`.
+  - Artisan stress command generator (`php artisan booking:stress-concurrency`).
+- [x] Uji Otorisasi & Pencegahan IDOR (`SecurityAndIdorTest`):
+  - IDOR Bookings: Customer B tidak dapat membaca atau membatalkan pesanan milik Customer A (scoped query HTTP 403/404).
+  - IDOR Invoices: Customer B tidak dapat membaca atau mengunduh PDF tagihan milik Customer A.
+  - IDOR Cart: Customer B tidak dapat memodifikasi atau menghapus item keranjang penyewa lain.
+  - IDOR Documents & Proofs: Customer B dilarang mengunggah dokumen/bukti transfer ke booking milik orang lain.
+  - Privilege Escalation: Customer ditolak dengan HTTP 403 Forbidden saat mengakses seluruh rute internal admin (`/api/v1/admin/*`).
+- [x] Uji Rate Limiting Brute-Force (`SecurityAndIdorTest`):
+  - Perlindungan rate limiting login & auth via `throttle:auth` (maksimal 5 percobaan gagal per menit). Percobaan ke-6 langsung ditolak dengan HTTP 429 Too Many Requests.
+- [x] Uji Transaksi Failure & Database Rollback (`TransactionRollbackTest`):
+  - Simulasi error di tengah multi-item checkout (kamera kedua kehabisan unit): transaksi database di-rollback utuh, 0 booking tersisa, 0 item tersisa, dan unit pertama tidak bocor atau terkunci.
+  - Pembatalan pesanan melepaskan kembali alokasi unit fisik ke kolam ketersediaan secara bersih.
+- [x] Uji Alur Lengkap End-to-End (`EndToEndRentalLifecycleTest`):
+  - Verifikasi alur menyeluruh 9 tahap: Guest Register -> Jelajah Katalog & Detail -> Tambah ke Keranjang -> Checkout Multi-hari -> Unggah KTP & Bukti Transfer -> Verifikasi Admin -> Terbit Invoice Lunas -> Serah-Terima Fisik Ongoing -> Pengembalian & Inspeksi Sensor -> Selesai -> Ulasan 5 Bintang Terverifikasi.
+- [x] Quality & Verifikasi: Seluruh 82 tests backend (402 assertions) passing 100% dalam 12.23 detik.
 
 ### Fase 16: Deployment, CI/CD Pipeline & Monitoring Setup
 - [ ] Setup GitHub Actions CI: linting, type-checking, PHPUnit test run, build test.
