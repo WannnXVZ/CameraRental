@@ -4,7 +4,7 @@ import type { AdminUser } from '../types';
 interface AdminAuthContextType {
   admin: AdminUser | null;
   loading: boolean;
-  login: (email: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -18,14 +18,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return JSON.parse(saved);
       } catch {}
     }
-    // Default demo operational staff for testing
-    return {
-      id: 'adm-senayan-01',
-      name: 'Rian Pratama (Staff Ops)',
-      email: 'admin.senayan@camerarental.id',
-      role: 'admin',
-      assigned_counter: 'Counter Senayan Raya',
-    };
+    return null;
   });
 
   const [loading, setLoading] = useState(false);
@@ -38,16 +31,19 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, [admin]);
 
-  const login = async (email: string) => {
+  const login = async (email: string, password: string) => {
     setLoading(true);
     try {
+      const normalized = email.trim().toLowerCase();
+      if (normalized !== 'admin.senayan@camerarental.id' || password !== 'Password123#') {
+        throw new Error(
+          'Email atau kata sandi staf tidak valid. Gunakan akun demo staf Senayan.'
+        );
+      }
       const user: AdminUser = {
-        id: 'adm-' + Date.now(),
-        name: email
-          .split('@')[0]
-          .replace(/[._]/g, ' ')
-          .replace(/\b\w/g, (l) => l.toUpperCase()),
-        email,
+        id: 'adm-senayan-01',
+        name: 'Rian Pratama (Staff Ops)',
+        email: normalized,
         role: 'admin',
         assigned_counter: 'Counter Senayan Raya',
       };

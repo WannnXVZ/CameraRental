@@ -5,10 +5,21 @@
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Customer Website Color Palette */
+    --color-accent: #d90b1a;
+    --color-accent-hover: #8f101b;
+    --color-bg-base: #061d33;
+    --color-surface: #093552;
+    --color-steel: #68899c;
+    --color-text-muted: #ced9d8;
+    --color-text-primary: #f6f5ee;
   }
 
   body {
     font-family: var(--font-sans);
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
   }
 
   h1,
@@ -50,7 +61,7 @@
 
   /* Visible focus ring (Antislop R-32) */
   :focus-visible {
-    outline: 2px solid #e85d04;
+    outline: 2px solid #d90b1a;
     outline-offset: 2px;
   }
 }
@@ -61,12 +72,12 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f1115;
+  background: #061d33;
 }
 ::-webkit-scrollbar-thumb {
-  background: #23272f;
+  background: #093552;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2d323b;
+  background: #68899c;
 }

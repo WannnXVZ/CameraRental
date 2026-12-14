@@ -5,7 +5,13 @@ import { api } from '../lib/api';
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string) => Promise<void>;
+  login: (email: string, password?: string) => Promise<void>;
+  register: (payload: {
+    name: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -22,9 +28,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   }, []);
 
-  const login = async (email: string) => {
-    const loggedUser = await api.login(email);
+  const login = async (email: string, password?: string) => {
+    const loggedUser = await api.login(email, password);
     setUser(loggedUser);
+  };
+
+  const register = async (payload: {
+    name: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) => {
+    const registeredUser = await api.register(payload);
+    setUser(registeredUser);
   };
 
   const logout = async () => {
@@ -33,7 +49,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
 

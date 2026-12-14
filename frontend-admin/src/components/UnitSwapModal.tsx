@@ -48,29 +48,29 @@ export const UnitSwapModal: React.FC<UnitSwapModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
-        <div className="px-6 py-4 border-b border-[#23272F] flex items-center justify-between">
-          <h2 className="text-sm font-bold text-white flex items-center gap-2">
-            <RefreshCw className="w-4 h-4 text-[#E85D04]" />
+      <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
+        <div className="px-6 py-4 border-b border-[#68899C]/35 flex items-center justify-between">
+          <h2 className="text-sm font-bold text-[#F6F5EE] flex items-center gap-2">
+            <RefreshCw className="w-4 h-4 text-[#D90B1A]" />
             <span>Tukar Alokasi Unit Fisik Kamera</span>
           </h2>
-          <button onClick={onClose} className="p-1 rounded-lg text-[#9CA3AF] hover:text-white">
+          <button onClick={onClose} className="p-1 rounded-lg text-[#CED9D8] hover:text-[#F6F5EE]">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSwap} className="p-6 space-y-4">
-          <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] space-y-1 text-xs">
-            <div className="text-[#9CA3AF]">Model Kamera:</div>
-            <div className="font-bold text-white text-sm">{item?.camera_name_snapshot}</div>
-            <div className="text-[11px] text-[#D1D5DB] pt-1">
+          <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-1 text-xs">
+            <div className="text-[#CED9D8]">Model Kamera:</div>
+            <div className="font-bold text-[#F6F5EE] text-sm">{item?.camera_name_snapshot}</div>
+            <div className="text-[11px] text-[#CED9D8] pt-1">
               Unit Aktif Saat Ini:{' '}
-              <span className="font-mono-tabular font-bold text-[#E85D04]">{currentUnitCode}</span>
+              <span className="font-mono-tabular font-bold text-[#F6F5EE]">{currentUnitCode}</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
+            <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
               Pilih Unit Pengganti (Stok Model Sama yang Tersedia):
             </label>
             {availableCandidates.length === 0 ? (
@@ -88,21 +88,21 @@ export const UnitSwapModal: React.FC<UnitSwapModalProps> = ({
                     onClick={() => setSelectedUnitCode(u.unit_code)}
                     className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                       selectedUnitCode === u.unit_code
-                        ? 'bg-[#181B20] border-[#E85D04] ring-1 ring-[#E85D04]'
-                        : 'bg-[#181B20]/60 border-[#2A2F3A] hover:border-[#3E4554]'
+                        ? 'bg-[#061D33] border-[#D90B1A] ring-1 ring-[#D90B1A]'
+                        : 'bg-[#061D33]/60 border-[#68899C]/35 hover:border-[#68899C]'
                     }`}
                   >
                     <div>
-                      <div className="font-mono-tabular font-bold text-white text-xs">
+                      <div className="font-mono-tabular font-bold text-[#F6F5EE] text-xs">
                         {u.unit_code}
                       </div>
-                      <div className="text-[10px] text-[#9CA3AF]">
+                      <div className="text-[10px] text-[#CED9D8]">
                         {u.serial_number} &bull; Shutter: {u.shutter_count || 5000} &bull;{' '}
                         {u.condition_notes || 'Normal'}
                       </div>
                     </div>
                     {selectedUnitCode === u.unit_code && (
-                      <CheckCircle className="w-4 h-4 text-[#E85D04]" />
+                      <CheckCircle className="w-4 h-4 text-[#D90B1A]" />
                     )}
                   </div>
                 ))}
@@ -110,18 +110,18 @@ export const UnitSwapModal: React.FC<UnitSwapModalProps> = ({
             )}
           </div>
 
-          <div className="pt-2 flex justify-end gap-2 border-t border-[#23272F]">
+          <div className="pt-2 flex justify-end gap-2 border-t border-[#68899C]/35">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[#181B20] text-xs font-semibold text-[#9CA3AF]"
+              className="px-4 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs font-semibold text-[#CED9D8]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSwapping || !selectedUnitCode}
-              className="px-5 py-2.5 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] disabled:bg-[#3E4554] text-xs font-bold text-white transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] disabled:bg-[#68899C]/40 text-xs font-bold text-[#F6F5EE] transition-colors"
             >
               {isSwapping ? 'Menukar Unit...' : 'Konfirmasi Tukar Unit'}
             </button>

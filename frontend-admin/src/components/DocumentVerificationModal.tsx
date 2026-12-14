@@ -48,20 +48,20 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#23272F] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#68899C]/35 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#E85D04]" />
+            <h2 className="text-sm font-bold text-[#F6F5EE] flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#D90B1A]" />
               <span>Verifikasi Dokumen Jaminan Identitas</span>
             </h2>
-            <div className="text-[11px] text-[#9CA3AF]">
-              Pelanggan: <span className="text-white font-bold">{booking.customer_name}</span>{' '}
+            <div className="text-[11px] text-[#CED9D8]">
+              Pelanggan: <span className="text-[#F6F5EE] font-bold">{booking.customer_name}</span>{' '}
               &bull; {booking.booking_code}
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-[#9CA3AF] hover:text-white">
+          <button onClick={onClose} className="p-1 rounded-lg text-[#CED9D8] hover:text-[#F6F5EE]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -70,8 +70,8 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
         <div className="p-6 space-y-5 overflow-y-auto">
           {/* Doc Preview */}
           <div className="space-y-2">
-            <div className="text-xs text-[#9CA3AF]">Foto Dokumen Asli:</div>
-            <div className="h-52 rounded-xl border border-[#282D37] overflow-hidden bg-black flex items-center justify-center">
+            <div className="text-xs text-[#CED9D8]">Foto Dokumen Asli:</div>
+            <div className="h-52 rounded-xl border border-[#68899C]/35 overflow-hidden bg-[#061D33] flex items-center justify-center">
               <img
                 src={
                   doc?.document_file_url ||
@@ -83,20 +83,20 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] text-xs space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs space-y-2">
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Jenis Dokumen:</span>
-              <span className="font-semibold text-white">{doc?.document_type || 'KTP Asli'}</span>
+              <span className="text-[#CED9D8]">Jenis Dokumen:</span>
+              <span className="font-semibold text-[#F6F5EE]">{doc?.document_type || 'KTP Asli'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Nomor NIK / Dokumen:</span>
-              <span className="font-mono-tabular font-bold text-white">
+              <span className="text-[#CED9D8]">Nomor NIK / Dokumen:</span>
+              <span className="font-mono-tabular font-bold text-[#F6F5EE]">
                 {doc?.document_number || '3174052309920003'}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Nama Sesuai KTP:</span>
-              <span className="font-semibold text-white">{booking.customer_name}</span>
+              <span className="text-[#CED9D8]">Nama Sesuai KTP:</span>
+              <span className="font-semibold text-[#F6F5EE]">{booking.customer_name}</span>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
                 <select
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#181B20] border border-[#2A2F3A] text-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-xs"
                 >
                   <option value="Foto KTP buram dan nomor NIK tidak terbaca">
                     Foto KTP buram dan nomor NIK tidak terbaca
@@ -133,7 +133,7 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
                 <button
                   type="button"
                   onClick={() => setRejectMode(false)}
-                  className="px-3 py-1.5 rounded-lg bg-[#242A36] text-xs font-semibold text-white"
+                  className="px-3 py-1.5 rounded-lg bg-[#061D33] border border-[#68899C]/35 text-xs font-semibold text-[#F6F5EE]"
                 >
                   Batal
                 </button>
@@ -151,11 +151,11 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
 
         {/* Footer */}
         {!rejectMode && (
-          <div className="px-6 py-4 border-t border-[#23272F] flex items-center justify-between gap-3 bg-[#101318]">
+          <div className="px-6 py-4 border-t border-[#68899C]/35 flex items-center justify-between gap-3 bg-[#061D33]">
             <button
               type="button"
               onClick={() => setRejectMode(true)}
-              className="px-4 py-2 rounded-xl bg-[#181B20] hover:bg-[#20252E] border border-[#DC2626]/30 text-xs font-semibold text-[#EF4444] transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#093552] hover:bg-[#093552]/80 border border-[#DC2626]/30 text-xs font-semibold text-[#EF4444] transition-colors"
             >
               Tolak Dokumen
             </button>
@@ -164,7 +164,7 @@ export const DocumentVerificationModal: React.FC<DocumentVerificationModalProps>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-[#181B20] text-xs font-semibold text-[#9CA3AF]"
+                className="px-4 py-2 rounded-xl bg-[#093552] border border-[#68899C]/35 text-xs font-semibold text-[#CED9D8]"
               >
                 Tutup
               </button>

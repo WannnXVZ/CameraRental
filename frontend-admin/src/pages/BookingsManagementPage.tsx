@@ -53,7 +53,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
         );
       case 'ongoing':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E85D04]/10 text-[#E85D04] border border-[#E85D04]/20">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#D90B1A]/15 text-[#F6F5EE] border border-[#D90B1A]/35">
             Sedang Disewa
           </span>
         );
@@ -89,25 +89,25 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#23272F]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#68899C]/35">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#F6F5EE] tracking-tight">
             Manajemen Transaksi Booking
           </h1>
-          <p className="text-xs text-[#9CA3AF] mt-0.5">
+          <p className="text-xs text-[#CED9D8] mt-0.5">
             Daftar seluruh pesanan rental, verifikasi transaksi manual, dan pergantian alokasi nomor
             unit.
           </p>
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#6B7280]" />
+          <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#68899C]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari kode booking, nama, HP..."
-            className="w-full pl-9 pr-4 py-2 bg-[#14171D] border border-[#23272F] rounded-xl text-xs text-white placeholder-[#6B7280] focus:border-[#E85D04] focus:outline-none"
+            className="w-full pl-9 pr-4 py-2 bg-[#093552] border border-[#68899C]/40 rounded-xl text-xs text-[#F6F5EE] placeholder-[#68899C] focus:border-[#D90B1A] focus:outline-none"
           />
         </div>
       </div>
@@ -127,8 +127,8 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
             onClick={() => setFilterStatus(tab.id)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
               filterStatus === tab.id
-                ? 'bg-[#E85D04] text-white'
-                : 'bg-[#14171D] text-[#9CA3AF] hover:text-white border border-[#23272F]'
+                ? 'bg-[#D90B1A] text-[#F6F5EE]'
+                : 'bg-[#093552] text-[#CED9D8] hover:text-[#F6F5EE] border border-[#68899C]/35'
             }`}
           >
             {tab.label}
@@ -137,11 +137,11 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
       </div>
 
       {/* Bookings Table */}
-      <div className="bg-[#14171D] rounded-2xl border border-[#23272F] overflow-hidden">
+      <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>
-              <tr className="border-b border-[#23272F] text-[#9CA3AF] bg-[#101318]">
+              <tr className="border-b border-[#68899C]/35 text-[#CED9D8] bg-[#061D33]">
                 <th className="py-3 px-4">Kode Booking</th>
                 <th className="py-3 px-4">Penyewa</th>
                 <th className="py-3 px-4">Gear & Unit Fisik</th>
@@ -152,18 +152,18 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                 <th className="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1F242C]">
+            <tbody className="divide-y divide-[#68899C]/25">
               {filtered.map((b) => (
-                <tr key={b.id} className="hover:bg-[#181B20] transition-colors">
-                  <td className="py-3 px-4 font-mono-tabular font-bold text-white whitespace-nowrap">
+                <tr key={b.id} className="hover:bg-[#061D33]/40 transition-colors">
+                  <td className="py-3 px-4 font-mono-tabular font-bold text-[#F6F5EE] whitespace-nowrap">
                     {b.booking_code}
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-semibold text-white">{b.customer_name}</div>
-                    <div className="text-[11px] text-[#9CA3AF]">{b.customer_phone}</div>
+                    <div className="font-semibold text-[#F6F5EE]">{b.customer_name}</div>
+                    <div className="text-[11px] text-[#CED9D8]">{b.customer_phone}</div>
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-medium text-[#D1D5DB]">
+                    <div className="font-medium text-[#CED9D8]">
                       {b.items.map((i) => i.camera_name_snapshot).join(', ')}
                     </div>
                     {b.items[0]?.item_units?.[0] && (
@@ -172,21 +172,21 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                       </div>
                     )}
                   </td>
-                  <td className="py-3 px-4 font-mono-tabular text-[#D1D5DB] whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono-tabular text-[#CED9D8] whitespace-nowrap">
                     {b.start_date} s/d {b.end_date}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
                     {b.fulfillment_method === 'pickup' ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[#D1D5DB]">
-                        <Building className="w-3 h-3 text-[#E85D04]" /> Toko Senayan
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#CED9D8]">
+                        <Building className="w-3 h-3 text-[#68899C]" /> Toko Senayan
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[#D1D5DB]">
-                        <Truck className="w-3 h-3 text-blue-400" /> Kurir Rental
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#CED9D8]">
+                        <Truck className="w-3 h-3 text-[#68899C]" /> Kurir Rental
                       </span>
                     )}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono-tabular font-bold text-[#E85D04] whitespace-nowrap">
+                  <td className="py-3 px-4 text-right font-mono-tabular font-bold text-[#F6F5EE] whitespace-nowrap">
                     {formatRupiah(b.total_amount)}
                   </td>
                   <td className="py-3 px-4 text-center whitespace-nowrap">
@@ -198,7 +198,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                       {b.status === 'pending_verification' && (
                         <button
                           onClick={() => onOpenPaymentModal(b)}
-                          className="px-2.5 py-1 rounded bg-[#E85D04] hover:bg-[#D9531E] text-white text-[11px] font-bold"
+                          className="px-2.5 py-1 rounded bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] text-[11px] font-bold"
                         >
                           Review Bayar
                         </button>
@@ -207,7 +207,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                       {b.status === 'confirmed' && (
                         <button
                           onClick={() => onOpenSwapModal(b)}
-                          className="p-1.5 rounded bg-[#242A36] hover:bg-[#2F3644] text-[#D1D5DB] hover:text-white"
+                          className="p-1.5 rounded bg-[#061D33] hover:bg-[#68899C]/30 text-[#CED9D8] hover:text-[#F6F5EE] border border-[#68899C]/35"
                           title="Tukar Unit Kandidat"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
@@ -217,7 +217,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                       {b.status === 'ongoing' && (
                         <button
                           onClick={() => onOpenInspectionModal(b)}
-                          className="px-2.5 py-1 rounded bg-[#E85D04] hover:bg-[#D9531E] text-white text-[11px] font-bold"
+                          className="px-2.5 py-1 rounded bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] text-[11px] font-bold"
                         >
                           Check-in Return
                         </button>
@@ -225,7 +225,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
 
                       <button
                         onClick={() => setSelectedBookingDetail(b)}
-                        className="p-1.5 rounded bg-[#181B20] hover:bg-[#222732] text-[#9CA3AF] hover:text-white"
+                        className="p-1.5 rounded bg-[#061D33] hover:bg-[#68899C]/30 text-[#CED9D8] hover:text-[#F6F5EE] border border-[#68899C]/35"
                         title="Lihat Detail Transaksi"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -242,28 +242,28 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
       {/* Detail Drawer Modal */}
       {selectedBookingDetail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-lg p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#23272F]">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-lg p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#68899C]/35">
               <div>
-                <h3 className="font-bold text-white text-base">
+                <h3 className="font-bold text-[#F6F5EE] text-base">
                   Detail Booking: {selectedBookingDetail.booking_code}
                 </h3>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-[#CED9D8]">
                   {selectedBookingDetail.customer_name} ({selectedBookingDetail.customer_email})
                 </div>
               </div>
               <button
                 onClick={() => setSelectedBookingDetail(null)}
-                className="text-[#9CA3AF] hover:text-white"
+                className="text-[#CED9D8] hover:text-[#F6F5EE]"
               >
                 Tutup
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-[#181B20] border border-[#282D37] space-y-1.5">
-                <div className="text-[#9CA3AF] font-semibold">Alamat / Metode Serah Terima:</div>
-                <div className="text-white">
+              <div className="p-3 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-1.5">
+                <div className="text-[#CED9D8] font-semibold">Alamat / Metode Serah Terima:</div>
+                <div className="text-[#F6F5EE]">
                   {selectedBookingDetail.fulfillment_method === 'pickup'
                     ? 'Ambil Sendiri di Counter Senayan Raya No. 45'
                     : selectedBookingDetail.delivery_address_snapshot?.full_address ||
@@ -271,30 +271,30 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#181B20] border border-[#282D37] space-y-2">
-                <div className="text-[#9CA3AF] font-semibold">Rincian Gear:</div>
+              <div className="p-3 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-2">
+                <div className="text-[#CED9D8] font-semibold">Rincian Gear:</div>
                 {selectedBookingDetail.items.map((i) => (
                   <div key={i.id} className="flex justify-between">
-                    <span className="text-white">
+                    <span className="text-[#F6F5EE]">
                       {i.camera_name_snapshot} ({i.total_days} hari)
                     </span>
-                    <span className="font-mono-tabular font-bold text-white">
+                    <span className="font-mono-tabular font-bold text-[#F6F5EE]">
                       {formatRupiah(i.subtotal)}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-[#181B20] border border-[#282D37] space-y-1.5">
-                <div className="flex justify-between text-[#9CA3AF]">
+              <div className="p-3 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-1.5">
+                <div className="flex justify-between text-[#CED9D8]">
                   <span>Subtotal:</span>
-                  <span className="font-mono-tabular text-white">
+                  <span className="font-mono-tabular text-[#F6F5EE]">
                     {formatRupiah(selectedBookingDetail.rental_subtotal)}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#9CA3AF]">
+                <div className="flex justify-between text-[#CED9D8]">
                   <span>Ongkos Kirim:</span>
-                  <span className="font-mono-tabular text-white">
+                  <span className="font-mono-tabular text-[#F6F5EE]">
                     {formatRupiah(selectedBookingDetail.delivery_fee)}
                   </span>
                 </div>
@@ -306,9 +306,9 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between text-sm font-bold text-white pt-2 border-t border-[#23272F]">
+                <div className="flex justify-between text-sm font-bold text-[#F6F5EE] pt-2 border-t border-[#68899C]/35">
                   <span>Total Transaksi:</span>
-                  <span className="font-mono-tabular text-[#E85D04]">
+                  <span className="font-mono-tabular text-[#F6F5EE]">
                     {formatRupiah(selectedBookingDetail.total_amount)}
                   </span>
                 </div>
@@ -318,7 +318,7 @@ export const BookingsManagementPage: React.FC<BookingsManagementPageProps> = ({
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setSelectedBookingDetail(null)}
-                className="px-4 py-2 rounded-xl bg-[#181B20] text-xs font-semibold text-white"
+                className="px-4 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs font-semibold text-[#F6F5EE] hover:border-[#68899C]"
               >
                 Tutup Detail
               </button>

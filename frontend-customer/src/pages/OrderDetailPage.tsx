@@ -113,19 +113,19 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Back button & Title */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#23272F]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#68899C]/30">
         <div>
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#9CA3AF] hover:text-white transition-colors mb-2"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#CED9D8] hover:text-[#F6F5EE] transition-colors mb-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Riwayat Pesanan</span>
           </button>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F6F5EE] tracking-tight">
               Detail Booking:{' '}
-              <span className="font-mono-tabular text-[#E85D04]">{booking.booking_code}</span>
+              <span className="font-mono-tabular text-[#CED9D8]">{booking.booking_code}</span>
             </h1>
           </div>
         </div>
@@ -133,14 +133,14 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setInvoiceModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-[#181B20] hover:bg-[#20252E] border border-[#2A2F3A] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#093552] hover:bg-[#093552]/80 border border-[#68899C]/40 text-[#F6F5EE] text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors"
           >
-            <Printer className="w-4 h-4 text-[#E85D04]" />
+            <Printer className="w-4 h-4 text-[#CED9D8]" />
             <span>Cetak Invoice</span>
           </button>
 
           <a
-            href={`https://wa.me/6281289123456?text=Halo%20Admin%20CameraRental,%20saya%20ingin%20tanya%20mengenai%20booking%20${booking.booking_code}`}
+            href={`https://wa.me/6280000000000?text=Halo%20Admin%20CameraRental,%20saya%20ingin%20tanya%20mengenai%20booking%20${booking.booking_code}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2.5 rounded-xl bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/30 text-[#10B981] text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors"
@@ -161,8 +161,8 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
           </span>
         </div>
       ) : (
-        <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6">
-          <h2 className="text-xs font-bold text-[#9CA3AF] uppercase tracking-wider mb-6">
+        <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6">
+          <h2 className="text-xs font-bold text-[#CED9D8] uppercase tracking-wider mb-6">
             Status Progres Sewa
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 relative">
@@ -176,18 +176,18 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                       isPast
                         ? 'bg-[#10B981] text-white shadow-md shadow-[#10B981]/20'
                         : isCurrent
-                          ? 'bg-[#E85D04] text-white ring-4 ring-[#E85D04]/20 shadow-md shadow-[#E85D04]/30'
-                          : 'bg-[#181B20] text-[#6B7280] border border-[#2A2F3A]'
+                          ? 'bg-[#D90B1A] text-[#F6F5EE] ring-4 ring-[#D90B1A]/20 shadow-md shadow-[#D90B1A]/30'
+                          : 'bg-[#061D33] text-[#CED9D8]/70 border border-[#68899C]/35'
                     }`}
                   >
                     {isPast ? <CheckCircle className="w-5 h-5" /> : idx + 1}
                   </div>
                   <div
-                    className={`text-xs font-bold ${isCurrent ? 'text-white' : isPast ? 'text-[#D1D5DB]' : 'text-[#6B7280]'}`}
+                    className={`text-xs font-bold ${isCurrent ? 'text-[#F6F5EE]' : isPast ? 'text-[#CED9D8]' : 'text-[#CED9D8]/60'}`}
                   >
                     {step.label}
                   </div>
-                  <div className="text-[11px] text-[#9CA3AF] mt-0.5">{step.desc}</div>
+                  <div className="text-[11px] text-[#CED9D8]/85 mt-0.5">{step.desc}</div>
                 </div>
               );
             })}
@@ -199,8 +199,8 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Allocated Units & Item Details (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-5">
-            <h2 className="text-base font-bold text-white pb-3 border-b border-[#23272F]">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-5">
+            <h2 className="text-base font-bold text-[#F6F5EE] pb-3 border-b border-[#68899C]/25">
               Gear Disewa & Alokasi Unit Fisik
             </h2>
 
@@ -208,13 +208,13 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
               {booking.items.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-xl bg-[#181B20] border border-[#2A2F3A] space-y-4"
+                  className="p-4 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-4"
                 >
                   <div className="flex justify-between items-start gap-4">
                     <div>
-                      <h3 className="font-bold text-white text-sm">{item.camera_name_snapshot}</h3>
-                      <div className="text-xs text-[#9CA3AF] flex items-center gap-2 mt-1">
-                        <Calendar className="w-3.5 h-3.5 text-[#E85D04]" />
+                      <h3 className="font-bold text-[#F6F5EE] text-sm">{item.camera_name_snapshot}</h3>
+                      <div className="text-xs text-[#CED9D8] flex items-center gap-2 mt-1">
+                        <Calendar className="w-3.5 h-3.5 text-[#68899C]" />
                         <span>
                           {item.start_date} s/d {item.end_date} ({item.total_days} hari)
                         </span>
@@ -222,16 +222,16 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                         <span>{item.quantity} unit</span>
                       </div>
                     </div>
-                    <div className="font-mono-tabular font-bold text-sm text-white">
+                    <div className="font-mono-tabular font-bold text-sm text-[#F6F5EE]">
                       {formatRupiah(item.subtotal)}
                     </div>
                   </div>
 
                   {/* Physical Unit Identification */}
                   {item.item_units && item.item_units.length > 0 ? (
-                    <div className="p-3.5 rounded-lg bg-[#14171C] border border-[#282D37] space-y-2">
+                    <div className="p-3.5 rounded-lg bg-[#093552]/70 border border-[#68899C]/30 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-[#9CA3AF]">
+                        <span className="text-[11px] font-semibold text-[#CED9D8]">
                           Nomor Serial Fisik Unit:
                         </span>
                         <span className="text-xs font-mono-tabular font-bold text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded">
@@ -239,15 +239,15 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                         </span>
                       </div>
                       {item.item_units[0].handover_condition_notes && (
-                        <div className="text-[11px] text-[#D1D5DB] bg-[#1E232B] p-2.5 rounded border border-[#282E3A]">
-                          <span className="font-semibold text-white">Catatan Serah Terima: </span>
+                        <div className="text-[11px] text-[#CED9D8] bg-[#061D33] p-2.5 rounded border border-[#68899C]/25">
+                          <span className="font-semibold text-[#F6F5EE]">Catatan Serah Terima: </span>
                           {item.item_units[0].handover_condition_notes}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="text-xs text-[#9CA3AF] bg-[#14171C] p-3 rounded-lg border border-[#282D37] flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#E85D04]" />
+                    <div className="text-xs text-[#CED9D8] bg-[#093552]/60 p-3 rounded-lg border border-[#68899C]/30 flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-[#68899C]" />
                       <span>
                         Nomor unit fisik akan dialokasikan oleh tim QC toko sesaat sebelum serah
                         terima.
@@ -259,9 +259,9 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                   {booking.status === 'completed' && (
                     <button
                       onClick={() => handleOpenReview(item.camera_id, item.camera_name_snapshot)}
-                      className="px-3 py-1.5 rounded-lg bg-[#242A36] hover:bg-[#2F3644] text-xs font-semibold text-white flex items-center gap-1.5 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-[#093552] hover:bg-[#093552]/80 border border-[#68899C]/40 text-xs font-semibold text-[#F6F5EE] flex items-center gap-1.5 transition-colors"
                     >
-                      <Star className="w-3.5 h-3.5 text-[#E85D04]" />
+                      <Star className="w-3.5 h-3.5 text-[#F59E0B]" />
                       <span>Tulis Ulasan & Rating Gear Ini</span>
                     </button>
                   )}
@@ -271,40 +271,40 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
           </div>
 
           {/* Fulfillment Details */}
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-4">
-            <h2 className="text-base font-bold text-white pb-3 border-b border-[#23272F] flex items-center gap-2">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-4">
+            <h2 className="text-base font-bold text-[#F6F5EE] pb-3 border-b border-[#68899C]/25 flex items-center gap-2">
               {booking.fulfillment_method === 'pickup' ? (
                 <>
-                  <Building className="w-4 h-4 text-[#E85D04]" />
+                  <Building className="w-4 h-4 text-[#68899C]" />
                   <span>Ambil Sendiri di Counter Toko</span>
                 </>
               ) : (
                 <>
-                  <Truck className="w-4 h-4 text-[#E85D04]" />
+                  <Truck className="w-4 h-4 text-[#68899C]" />
                   <span>Pengiriman Kurir Rental ke Lokasi</span>
                 </>
               )}
             </h2>
 
             {booking.fulfillment_method === 'pickup' ? (
-              <div className="text-xs text-[#D1D5DB] space-y-1.5 leading-relaxed">
-                <div className="font-bold text-white text-sm">
+              <div className="text-xs text-[#CED9D8] space-y-1.5 leading-relaxed">
+                <div className="font-bold text-[#F6F5EE] text-sm">
                   Store Counter Camera Rental Jakarta
                 </div>
-                <div>Jl. Senayan Raya No. 45, Kebayoran Baru, Jakarta Selatan 12180</div>
-                <div className="text-[#9CA3AF]">
+                <div>Jl. Contoh Alamat No. 123, Kota Anda 00000 (Data Dummy)</div>
+                <div className="text-[#CED9D8]/85">
                   Jam Operasional Serah Terima: 08:00 - 21:00 WIB Setiap Hari
                 </div>
-                <div className="text-[#9CA3AF]">Harap membawa KTP fisik asli saat pengambilan.</div>
+                <div className="text-[#CED9D8]/85">Harap membawa KTP fisik asli saat pengambilan.</div>
               </div>
             ) : (
-              <div className="text-xs text-[#D1D5DB] space-y-1.5 leading-relaxed">
-                <div className="font-bold text-white text-sm">
+              <div className="text-xs text-[#CED9D8] space-y-1.5 leading-relaxed">
+                <div className="font-bold text-[#F6F5EE] text-sm">
                   {booking.delivery_address_snapshot?.label || 'Alamat Pengiriman'}
                 </div>
                 <div>{booking.delivery_address_snapshot?.full_address}</div>
                 <div>Kota: {booking.delivery_address_snapshot?.city}</div>
-                <div className="text-[#9CA3AF]">
+                <div className="text-[#CED9D8]/85">
                   Penerima: {booking.customer_name} ({booking.customer_phone})
                 </div>
               </div>
@@ -314,25 +314,25 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
 
         {/* Right Column: Financial Summary & Actions (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-5">
-            <h2 className="text-base font-bold text-white pb-3 border-b border-[#23272F]">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-5">
+            <h2 className="text-base font-bold text-[#F6F5EE] pb-3 border-b border-[#68899C]/25">
               Rincian Pembayaran
             </h2>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between text-[#9CA3AF]">
+              <div className="flex justify-between text-[#CED9D8]">
                 <span>Subtotal Sewa</span>
-                <span className="font-mono-tabular text-white">
+                <span className="font-mono-tabular text-[#F6F5EE]">
                   {formatRupiah(booking.rental_subtotal)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#9CA3AF]">
+              <div className="flex justify-between text-[#CED9D8]">
                 <span>Biaya Pengantaran Kurir</span>
-                <span className="font-mono-tabular text-white">
+                <span className="font-mono-tabular text-[#F6F5EE]">
                   {booking.delivery_fee > 0 ? formatRupiah(booking.delivery_fee) : 'Rp 0 (Pickup)'}
                 </span>
               </div>
-              <div className="flex justify-between text-[#9CA3AF]">
+              <div className="flex justify-between text-[#CED9D8]">
                 <span>Status Pembayaran</span>
                 <span className="font-bold text-[#10B981]">
                   {booking.payment?.status === 'verified'
@@ -342,9 +342,9 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                       : 'Belum Dibayar'}
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-white pt-3 border-t border-[#23272F]">
+              <div className="flex justify-between text-sm font-bold text-[#F6F5EE] pt-3 border-t border-[#68899C]/25">
                 <span>Total Akhir</span>
-                <span className="font-mono-tabular text-[#E85D04] text-base">
+                <span className="font-mono-tabular text-[#F6F5EE] text-base">
                   {formatRupiah(booking.total_amount)}
                 </span>
               </div>
@@ -355,14 +355,14 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
               <div className="space-y-3 pt-3">
                 <button
                   onClick={() => onPayNow(booking)}
-                  className="w-full py-3 px-4 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] text-white font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-[#E85D04]/20"
+                  className="w-full py-3 px-4 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-[#D90B1A]/20"
                 >
                   Bayar Sekarang & Unggah Struk
                 </button>
 
                 <button
                   onClick={() => setCancelModalOpen(true)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#181B20] hover:bg-[#20252E] border border-[#2A2F3A] text-xs font-semibold text-[#EF4444] transition-colors"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#061D33] hover:bg-[#061D33]/80 border border-[#68899C]/40 text-xs font-semibold text-[#EF4444] transition-colors"
                 >
                   Batalkan Pesanan Ini
                 </button>
@@ -371,12 +371,12 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
           </div>
 
           {/* Guarantee Policy Badge */}
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-5 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-white">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-5 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F6F5EE]">
               <ShieldCheck className="w-4 h-4 text-[#10B981]" />
               <span>Garansi Kualitas Sensor & Kelengkapan</span>
             </div>
-            <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
+            <p className="text-[11px] text-[#CED9D8] leading-relaxed">
               Seluruh unit kamera dan lensa yang diserahterimakan telah melewati tes shutter count,
               pembersihan sensor steril, dan verifikasi kelengkapan baterai.
             </p>
@@ -387,12 +387,12 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
       {/* Modal: Write Review */}
       {reviewModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-md p-6 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#23272F]">
-              <h3 className="font-bold text-white text-base">Ulas Gear: {selectedCameraName}</h3>
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-md p-6 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#68899C]/30">
+              <h3 className="font-bold text-[#F6F5EE] text-base">Ulas Gear: {selectedCameraName}</h3>
               <button
                 onClick={() => setReviewModalOpen(false)}
-                className="text-[#9CA3AF] hover:text-white"
+                className="text-[#CED9D8] hover:text-[#F6F5EE]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -401,15 +401,15 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
             {reviewSubmitted ? (
               <div className="p-6 text-center space-y-2">
                 <CheckCircle className="w-10 h-10 text-[#10B981] mx-auto" />
-                <div className="font-bold text-white text-sm">Terima Kasih Atas Ulasan Anda!</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="font-bold text-[#F6F5EE] text-sm">Terima Kasih Atas Ulasan Anda!</div>
+                <div className="text-xs text-[#CED9D8]">
                   Ulasan Anda membantu penyewa lain memilih gear yang tepat.
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmitReview} className="space-y-4">
                 <div>
-                  <label className="block text-xs text-[#9CA3AF] mb-2 font-semibold">
+                  <label className="block text-xs text-[#CED9D8] mb-2 font-semibold">
                     Pilih Rating Bintang
                   </label>
                   <div className="flex items-center gap-2">
@@ -422,7 +422,7 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                       >
                         <Star
                           className={`w-7 h-7 ${
-                            star <= rating ? 'text-[#E85D04] fill-[#E85D04]' : 'text-[#3E4554]'
+                            star <= rating ? 'text-[#F59E0B] fill-[#F59E0B]' : 'text-[#68899C]'
                           }`}
                         />
                       </button>
@@ -431,7 +431,7 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[#9CA3AF] mb-1.5 font-semibold">
+                  <label className="block text-xs text-[#CED9D8] mb-1.5 font-semibold">
                     Komentar / Pengalaman Menggunakan Unit
                   </label>
                   <textarea
@@ -439,14 +439,14 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                     required
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
-                    className="w-full p-3 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-xs sm:text-sm focus:border-[#E85D04] focus:outline-none resize-none"
+                    className="w-full p-3 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-xs sm:text-sm focus:border-[#D90B1A] focus:outline-none resize-none"
                     placeholder="Ceritakan performa kamera, kebersihan sensor, atau ketahanan baterai saat syuting..."
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-4 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 px-4 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <Send className="w-4 h-4" />
                   <span>Kirim Ulasan</span>
@@ -467,13 +467,13 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                   PT CAMERA RENTAL INDONESIA
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
-                  Jl. Senayan Raya No. 45, Kebayoran Baru, Jakarta Selatan
+                  Jl. Contoh Alamat No. 123, Kota Anda 00000 (Data Dummy)
                   <br />
-                  NPWP: 01.892.482.1-012.000 | Telp: 021-5829102
+                  NPWP: 00.000.000.0-000.000 | Telp: (021) 0000-0000
                 </div>
               </div>
               <div className="text-right">
-                <div className="font-mono text-sm font-bold text-[#E85D04]">INVOICE RESMI</div>
+                <div className="font-mono text-sm font-bold text-[#8F101B]">INVOICE RESMI</div>
                 <div className="font-mono text-xs text-gray-600 mt-0.5">{booking.booking_code}</div>
                 <div className="text-[11px] text-gray-400 mt-1">
                   Tgl: {new Date(booking.created_at).toLocaleDateString('id-ID')}
@@ -492,7 +492,7 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
                 <div className="font-semibold text-gray-500">Metode Serah Terima:</div>
                 <div className="font-bold text-gray-900 mt-0.5">
                   {booking.fulfillment_method === 'pickup'
-                    ? 'Ambil di Toko Senayan'
+                    ? 'Ambil di Counter Toko'
                     : 'Pengiriman Kurir Rental'}
                 </div>
                 <div className="text-gray-600">
@@ -543,7 +543,7 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
               </div>
               <div className="flex justify-between font-bold text-sm text-gray-900 pt-2 border-t border-gray-200">
                 <span>Total Tagihan (Termasuk PPN)</span>
-                <span className="font-mono text-[#E85D04]">
+                <span className="font-mono text-[#8F101B]">
                   {formatRupiah(booking.total_amount)}
                 </span>
               </div>
@@ -558,7 +558,7 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
               </button>
               <button
                 onClick={() => window.print()}
-                className="px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white text-xs font-semibold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-lg bg-[#061D33] hover:bg-[#093552] text-[#F6F5EE] text-xs font-semibold flex items-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Cetak Lembar Dokumen</span>
@@ -571,20 +571,20 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
       {/* Modal: Cancel Confirmation */}
       {cancelModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-md p-6 space-y-4">
-            <h3 className="font-bold text-white text-base">Batalkan Booking Gear?</h3>
-            <p className="text-xs text-[#9CA3AF]">
+          <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-md p-6 space-y-4">
+            <h3 className="font-bold text-[#F6F5EE] text-base">Batalkan Booking Gear?</h3>
+            <p className="text-xs text-[#CED9D8]">
               Unit gear yang sedang dikunci untuk jadwal Anda akan langsung dilepaskan kembali ke
               katalog publik.
             </p>
             <div>
-              <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
+              <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
                 Alasan Pembatalan
               </label>
               <select
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-xs"
+                className="w-full px-3 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-xs"
               >
                 <option value="Perubahan jadwal syuting">Perubahan jadwal syuting</option>
                 <option value="Ingin mengganti unit kamera lain">
@@ -597,14 +597,14 @@ export const OrderDetailPage: React.FC<OrderDetailPageProps> = ({
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setCancelModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-[#181B20] text-xs font-semibold text-white"
+                className="px-4 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-xs font-semibold text-[#F6F5EE]"
               >
                 Kembali
               </button>
               <button
                 onClick={handleCancelBooking}
                 disabled={isCancelling}
-                className="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-bold text-white"
+                className="px-4 py-2 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-xs font-bold text-[#F6F5EE]"
               >
                 {isCancelling ? 'Membatalkan...' : 'Ya, Batalkan'}
               </button>

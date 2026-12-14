@@ -33,14 +33,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   // Form states
   const [customerName, setCustomerName] = useState(user?.name || 'Budi Pratama');
   const [customerEmail, setCustomerEmail] = useState(user?.email || 'budi.pratama@example.com');
-  const [customerPhone, setCustomerPhone] = useState(user?.phone || '081289123456');
-  const [customerNik, setCustomerNik] = useState('3174052309920003');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '080000000000');
+  const [customerNik, setCustomerNik] = useState('0000000000000000');
 
   // Fulfillment: 'pickup' or 'delivery'
   const [fulfillmentMethod, setFulfillmentMethod] = useState<'pickup' | 'delivery'>('pickup');
   const [addressLabel, setAddressLabel] = useState('Rumah / Kantor');
   const [fullAddress, setFullAddress] = useState(
-    'Jl. Senayan Raya No. 10, RT 02 / RW 05, Kebayoran Baru'
+    'Jl. Contoh Alamat Pengiriman No. 10, RT 01 / RW 01'
   );
   const [city, setCity] = useState('Jakarta Selatan');
 
@@ -167,17 +167,17 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   if (items.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-[#181B20] border border-[#2D333F] flex items-center justify-center mx-auto text-[#9CA3AF]">
+        <div className="w-16 h-16 rounded-full bg-[#093552] border border-[#68899C]/40 flex items-center justify-center mx-auto text-[#CED9D8]">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-bold text-white">Keranjang Sewa Kosong</h2>
-        <p className="text-sm text-[#9CA3AF] max-w-md mx-auto">
+        <h2 className="text-2xl font-bold text-[#F6F5EE]">Keranjang Sewa Kosong</h2>
+        <p className="text-sm text-[#CED9D8] max-w-md mx-auto">
           Anda belum memilih kamera atau lensa untuk disewa. Silakan jelajahi katalog gear kami
           terlebih dahulu.
         </p>
         <button
           onClick={onExploreCatalog}
-          className="px-6 py-3 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] text-white font-semibold text-sm transition-colors"
+          className="px-6 py-3 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] font-semibold text-sm transition-colors"
         >
           Buka Katalog Gear
         </button>
@@ -188,20 +188,20 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Top Header */}
-      <div className="flex items-center justify-between pb-6 mb-8 border-b border-[#23272F]">
+      <div className="flex items-center justify-between pb-6 mb-8 border-b border-[#68899C]/30">
         <div>
           <button
             onClick={onBackToCart}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#9CA3AF] hover:text-white transition-colors mb-2"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#CED9D8] hover:text-[#F6F5EE] transition-colors mb-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Keranjang</span>
           </button>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F6F5EE] tracking-tight">
             Checkout Booking Gear
           </h1>
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#181B20] border border-[#2D333F] text-xs font-medium text-[#10B981]">
+        <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#093552] border border-[#68899C]/40 text-xs font-medium text-[#10B981]">
           <ShieldCheck className="w-4 h-4 text-[#10B981]" />
           <span>Transaksi Terproteksi & Unit Terverifikasi</span>
         </div>
@@ -219,60 +219,60 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           {/* Main Form (Left 7 cols) */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Identitas Penyewa */}
-            <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-5">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#23272F]">
-                <div className="w-7 h-7 rounded-full bg-[#E85D04] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#68899C]/25">
+                <div className="w-7 h-7 rounded-full bg-[#D90B1A] text-[#F6F5EE] text-xs font-bold flex items-center justify-center">
                   1
                 </div>
-                <h2 className="text-lg font-bold text-white">Identitas Lengkap Penyewa</h2>
+                <h2 className="text-lg font-bold text-[#F6F5EE]">Identitas Lengkap Penyewa</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                    Nama Sesuai KTP <span className="text-[#E85D04]">*</span>
+                  <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                    Nama Sesuai KTP <span className="text-[#D90B1A]">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none"
                     placeholder="Nama lengkap"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                    Nomor WhatsApp / HP <span className="text-[#E85D04]">*</span>
+                  <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                    Nomor WhatsApp / HP <span className="text-[#D90B1A]">*</span>
                   </label>
                   <input
                     type="tel"
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none"
                     placeholder="0812xxxxxxx"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                    Email Konfirmasi <span className="text-[#E85D04]">*</span>
+                  <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                    Email Konfirmasi <span className="text-[#D90B1A]">*</span>
                   </label>
                   <input
                     type="email"
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none"
                     placeholder="nama@email.com"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                    Nomor Induk Kependudukan (NIK) <span className="text-[#E85D04]">*</span>
+                  <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                    Nomor Induk Kependudukan (NIK) <span className="text-[#D90B1A]">*</span>
                   </label>
                   <input
                     type="text"
@@ -280,13 +280,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     maxLength={16}
                     value={customerNik}
                     onChange={(e) => setCustomerNik(e.target.value.replace(/\D/g, ''))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm font-mono-tabular focus:border-[#E85D04] focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm font-mono-tabular focus:border-[#D90B1A] focus:outline-none"
                     placeholder="16 digit NIK KTP"
                   />
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] text-xs text-[#9CA3AF] flex items-start gap-2.5">
+              <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs text-[#CED9D8] flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                 <span>
                   KTP asli wajib ditunjukkan fisik saat serah-terima unit di toko atau kepada kurir
@@ -296,12 +296,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </div>
 
             {/* Step 2: Opsi Pengambilan / Fulfillment */}
-            <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-5">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#23272F]">
-                <div className="w-7 h-7 rounded-full bg-[#E85D04] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#68899C]/25">
+                <div className="w-7 h-7 rounded-full bg-[#D90B1A] text-[#F6F5EE] text-xs font-bold flex items-center justify-center">
                   2
                 </div>
-                <h2 className="text-lg font-bold text-white">Metode Serah Terima Gear</h2>
+                <h2 className="text-lg font-bold text-[#F6F5EE]">Metode Serah Terima Gear</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -310,21 +310,21 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   onClick={() => setFulfillmentMethod('pickup')}
                   className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
                     fulfillmentMethod === 'pickup'
-                      ? 'bg-[#181B20] border-[#E85D04] ring-1 ring-[#E85D04]'
-                      : 'bg-[#181B20]/60 border-[#2A2F3A] hover:border-[#3E4554]'
+                      ? 'bg-[#061D33] border-[#D90B1A] ring-1 ring-[#D90B1A]'
+                      : 'bg-[#061D33]/60 border-[#68899C]/35 hover:border-[#CED9D8]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2 font-bold text-white text-sm">
-                      <Building className="w-4 h-4 text-[#E85D04]" />
+                    <div className="flex items-center gap-2 font-bold text-[#F6F5EE] text-sm">
+                      <Building className="w-4 h-4 text-[#CED9D8]" />
                       <span>Ambil Sendiri di Toko</span>
                     </div>
                     <span className="text-xs font-bold text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded">
                       Gratis
                     </span>
                   </div>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
-                    Counter Senayan Raya No. 45, Jakarta Selatan. Buka setiap hari 08:00 - 21:00
+                  <p className="text-xs text-[#CED9D8] leading-relaxed">
+                    Jl. Contoh Alamat No. 123, Kota Anda (Data Dummy). Buka setiap hari 08:00 - 21:00
                     WIB.
                   </p>
                 </div>
@@ -334,20 +334,20 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   onClick={() => setFulfillmentMethod('delivery')}
                   className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
                     fulfillmentMethod === 'delivery'
-                      ? 'bg-[#181B20] border-[#E85D04] ring-1 ring-[#E85D04]'
-                      : 'bg-[#181B20]/60 border-[#2A2F3A] hover:border-[#3E4554]'
+                      ? 'bg-[#061D33] border-[#D90B1A] ring-1 ring-[#D90B1A]'
+                      : 'bg-[#061D33]/60 border-[#68899C]/35 hover:border-[#CED9D8]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2 font-bold text-white text-sm">
-                      <Truck className="w-4 h-4 text-[#E85D04]" />
+                    <div className="flex items-center gap-2 font-bold text-[#F6F5EE] text-sm">
+                      <Truck className="w-4 h-4 text-[#CED9D8]" />
                       <span>Kurir Internal Rental</span>
                     </div>
-                    <span className="text-xs font-mono-tabular font-bold text-white bg-[#282D37] px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono-tabular font-bold text-[#F6F5EE] bg-[#093552] px-2 py-0.5 rounded">
                       Rp 50.000
                     </span>
                   </div>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
+                  <p className="text-xs text-[#CED9D8] leading-relaxed">
                     Diantar langsung oleh kurir ber-SOP khusus gear kamera ke lokasi Anda
                     (Jabodetabek).
                   </p>
@@ -357,40 +357,40 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               {fulfillmentMethod === 'delivery' && (
                 <div className="pt-2 space-y-4 animate-in fade-in duration-200">
                   <div>
-                    <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
                       Label Alamat / Nama Lokasi
                     </label>
                     <input
                       type="text"
                       value={addressLabel}
                       onChange={(e) => setAddressLabel(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none"
                       placeholder="Contoh: Rumah, Studio Lantai 2"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                      Alamat Pengiriman Lengkap <span className="text-[#E85D04]">*</span>
+                    <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                      Alamat Pengiriman Lengkap <span className="text-[#D90B1A]">*</span>
                     </label>
                     <textarea
                       rows={2}
                       required
                       value={fullAddress}
                       onChange={(e) => setFullAddress(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none resize-none"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none resize-none"
                       placeholder="Nama jalan, nomor bangunan, patokan jelas"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
-                      Kota / Kabupaten <span className="text-[#E85D04]">*</span>
+                    <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
+                      Kota / Kabupaten <span className="text-[#D90B1A]">*</span>
                     </label>
                     <input
                       type="text"
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-sm focus:border-[#E85D04] focus:outline-none"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-sm focus:border-[#D90B1A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -398,12 +398,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </div>
 
             {/* Step 3: Metode Pembayaran */}
-            <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-5">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#23272F]">
-                <div className="w-7 h-7 rounded-full bg-[#E85D04] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#68899C]/25">
+                <div className="w-7 h-7 rounded-full bg-[#D90B1A] text-[#F6F5EE] text-xs font-bold flex items-center justify-center">
                   3
                 </div>
-                <h2 className="text-lg font-bold text-white">Pilih Pembayaran</h2>
+                <h2 className="text-lg font-bold text-[#F6F5EE]">Pilih Pembayaran</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -438,19 +438,19 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     onClick={() => setPaymentMethod(item.id as any)}
                     className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-start gap-3 ${
                       paymentMethod === item.id
-                        ? 'bg-[#181B20] border-[#E85D04] ring-1 ring-[#E85D04]'
-                        : 'bg-[#181B20]/60 border-[#2A2F3A] hover:border-[#3E4554]'
+                        ? 'bg-[#061D33] border-[#D90B1A] ring-1 ring-[#D90B1A]'
+                        : 'bg-[#061D33]/60 border-[#68899C]/35 hover:border-[#CED9D8]'
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#242A36] flex items-center justify-center text-[#E85D04] shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#093552] flex items-center justify-center text-[#F6F5EE] shrink-0 mt-0.5">
                       <item.icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-white text-xs sm:text-sm">{item.name}</div>
-                      <div className="text-[11px] text-[#9CA3AF]">{item.desc}</div>
+                      <div className="font-semibold text-[#F6F5EE] text-xs sm:text-sm">{item.name}</div>
+                      <div className="text-[11px] text-[#CED9D8]">{item.desc}</div>
                     </div>
                     {paymentMethod === item.id && (
-                      <Check className="w-4 h-4 text-[#E85D04] shrink-0" />
+                      <Check className="w-4 h-4 text-[#D90B1A] shrink-0" />
                     )}
                   </div>
                 ))}
@@ -460,8 +460,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
           {/* Sidebar Summary (Right 5 cols) */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-            <div className="bg-[#14171D] rounded-2xl border border-[#23272F] p-6 space-y-6">
-              <h3 className="text-base font-bold text-white pb-3 border-b border-[#23272F]">
+            <div className="bg-[#093552] rounded-2xl border border-[#68899C]/35 p-6 space-y-6">
+              <h3 className="text-base font-bold text-[#F6F5EE] pb-3 border-b border-[#68899C]/25">
                 Ringkasan Pesanan ({items.length} Unit)
               </h3>
 
@@ -475,19 +475,19 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=200&q=80'
                       }
                       alt={item.camera.name}
-                      className="w-14 h-14 rounded-lg object-cover bg-[#1E232B] shrink-0 border border-[#2A2F3A]"
+                      className="w-14 h-14 rounded-lg object-cover bg-[#061D33] shrink-0 border border-[#68899C]/35"
                     />
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-xs font-bold text-white truncate">{item.camera.name}</h4>
-                      <div className="text-[11px] text-[#9CA3AF] flex items-center gap-1.5 mt-0.5">
-                        <Calendar className="w-3 h-3 text-[#E85D04]" />
+                      <h4 className="text-xs font-bold text-[#F6F5EE] truncate">{item.camera.name}</h4>
+                      <div className="text-[11px] text-[#CED9D8] flex items-center gap-1.5 mt-0.5">
+                        <Calendar className="w-3 h-3 text-[#68899C]" />
                         <span>
                           {item.startDate} s/d {item.endDate} ({item.totalDays} hari)
                         </span>
                       </div>
-                      <div className="text-xs font-mono-tabular text-[#D1D5DB] mt-1">
+                      <div className="text-xs font-mono-tabular text-[#CED9D8] mt-1">
                         {item.quantity} unit × {formatRupiah(item.camera.daily_price)} ={' '}
-                        <span className="font-bold text-white">{formatRupiah(item.subtotal)}</span>
+                        <span className="font-bold text-[#F6F5EE]">{formatRupiah(item.subtotal)}</span>
                       </div>
                     </div>
                   </div>
@@ -495,42 +495,42 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </div>
 
               {/* Calculation breakdown */}
-              <div className="space-y-2.5 pt-4 border-t border-[#23272F] text-xs">
-                <div className="flex justify-between text-[#9CA3AF]">
+              <div className="space-y-2.5 pt-4 border-t border-[#68899C]/25 text-xs">
+                <div className="flex justify-between text-[#CED9D8]">
                   <span>Subtotal Sewa Gear</span>
-                  <span className="font-mono-tabular text-white font-medium">
+                  <span className="font-mono-tabular text-[#F6F5EE] font-medium">
                     {formatRupiah(totalPrice)}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#9CA3AF]">
+                <div className="flex justify-between text-[#CED9D8]">
                   <span>Ongkos Kirim Kurir</span>
-                  <span className="font-mono-tabular text-white font-medium">
+                  <span className="font-mono-tabular text-[#F6F5EE] font-medium">
                     {deliveryFee > 0 ? formatRupiah(deliveryFee) : 'Gratis (Ambil di Toko)'}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#9CA3AF]">
+                <div className="flex justify-between text-[#CED9D8]">
                   <span>Deposit Jaminan Fisik</span>
                   <span className="text-[#10B981] font-medium">KTP Asli Dititipkan</span>
                 </div>
-                <div className="flex justify-between text-sm font-bold text-white pt-3 border-t border-[#23272F]">
+                <div className="flex justify-between text-sm font-bold text-[#F6F5EE] pt-3 border-t border-[#68899C]/25">
                   <span>Total Tagihan</span>
-                  <span className="font-mono-tabular text-[#E85D04] text-base">
+                  <span className="font-mono-tabular text-[#F6F5EE] text-base">
                     {formatRupiah(grandTotal)}
                   </span>
                 </div>
               </div>
 
               {/* Terms Checkbox */}
-              <label className="flex items-start gap-3 p-3 rounded-xl bg-[#181B20] border border-[#282D37] cursor-pointer text-left">
+              <label className="flex items-start gap-3 p-3 rounded-xl bg-[#061D33] border border-[#68899C]/35 cursor-pointer text-left">
                 <input
                   type="checkbox"
                   checked={termsAccepted}
                   onChange={(e) => setTermsAccepted(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-[#3E4554] text-[#E85D04] focus:ring-[#E85D04] bg-[#242A36]"
+                  className="mt-0.5 w-4 h-4 rounded border-[#68899C] text-[#D90B1A] focus:ring-[#D90B1A] bg-[#093552]"
                 />
-                <span className="text-[11px] text-[#9CA3AF] leading-snug">
+                <span className="text-[11px] text-[#CED9D8] leading-snug">
                   Saya menyetujui{' '}
-                  <span className="text-white underline">Syarat & Ketentuan Sewa</span>, termasuk
+                  <span className="text-[#F6F5EE] underline">Syarat & Ketentuan Sewa</span>, termasuk
                   kewajiban menunjukkan KTP fisik, menjaga kebersihan sensor optik, dan biaya
                   penggantian apabila unit rusak/hilang.
                 </span>
@@ -540,7 +540,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || !termsAccepted}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] disabled:bg-[#3E4554] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#E85D04]/20"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] disabled:bg-[#68899C]/40 text-[#F6F5EE] font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#D90B1A]/20"
               >
                 {isSubmitting ? (
                   <span>Memproses Pesanan...</span>

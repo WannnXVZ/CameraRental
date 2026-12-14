@@ -70,21 +70,23 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#23272F] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#68899C]/35 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <Wrench className="w-4 h-4 text-[#E85D04]" />
+            <h2 className="text-sm font-bold text-[#F6F5EE] flex items-center gap-2">
+              <Wrench className="w-4 h-4 text-[#D90B1A]" />
               <span>Inspeksi Pengembalian Fisik & Denda</span>
             </h2>
-            <div className="text-[11px] text-[#9CA3AF]">
+            <div className="text-[11px] text-[#CED9D8]">
               Booking:{' '}
-              <span className="font-mono-tabular text-white font-bold">{booking.booking_code}</span>{' '}
+              <span className="font-mono-tabular text-[#F6F5EE] font-bold">
+                {booking.booking_code}
+              </span>{' '}
               &bull; {booking.customer_name}
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-[#9CA3AF] hover:text-white">
+          <button onClick={onClose} className="p-1 rounded-lg text-[#CED9D8] hover:text-[#F6F5EE]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -92,16 +94,16 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto">
           {/* Unit Summary */}
-          <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] flex items-center justify-between text-xs">
+          <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 flex items-center justify-between text-xs">
             <div>
-              <div className="font-bold text-white">{item?.camera_name_snapshot}</div>
+              <div className="font-bold text-[#F6F5EE]">{item?.camera_name_snapshot}</div>
               <div className="text-[11px] font-mono-tabular text-[#10B981] mt-0.5">
                 Serial Unit: {item?.item_units?.[0]?.unit_code_snapshot || 'CAM-SNY-A7M4-02'}
               </div>
             </div>
-            <div className="text-right text-[#9CA3AF]">
+            <div className="text-right text-[#CED9D8]">
               <div>Jadwal Kembali:</div>
-              <div className="font-mono-tabular text-white font-semibold">
+              <div className="font-mono-tabular text-[#F6F5EE] font-semibold">
                 {booking.end_date} 21:00 WIB
               </div>
             </div>
@@ -109,7 +111,7 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
 
           {/* Condition Select */}
           <div>
-            <label className="block text-xs font-semibold text-[#D1D5DB] mb-1.5">
+            <label className="block text-xs font-semibold text-[#CED9D8] mb-1.5">
               Klasifikasi Kondisi Fisik Unit Saat Kembali
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -132,35 +134,35 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
                   onClick={() => setCondition(c.id as any)}
                   className={`p-3 rounded-xl border cursor-pointer transition-all text-left ${
                     condition === c.id
-                      ? 'bg-[#181B20] border-[#E85D04] ring-1 ring-[#E85D04]'
-                      : 'bg-[#181B20]/60 border-[#2A2F3A] hover:border-[#3E4554]'
+                      ? 'bg-[#061D33] border-[#D90B1A] ring-1 ring-[#D90B1A]'
+                      : 'bg-[#061D33]/60 border-[#68899C]/35 hover:border-[#68899C]'
                   }`}
                 >
-                  <div className="text-xs font-bold text-white">{c.label}</div>
-                  <div className="text-[10px] text-[#9CA3AF] mt-0.5">{c.desc}</div>
+                  <div className="text-xs font-bold text-[#F6F5EE]">{c.label}</div>
+                  <div className="text-[10px] text-[#CED9D8] mt-0.5">{c.desc}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Checklist */}
-          <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] space-y-2 text-xs">
-            <div className="font-semibold text-white mb-1">Checklist Kelengkapan & Mutu:</div>
-            <label className="flex items-center gap-2.5 text-[#D1D5DB] cursor-pointer">
+          <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-2 text-xs">
+            <div className="font-semibold text-[#F6F5EE] mb-1">Checklist Kelengkapan & Mutu:</div>
+            <label className="flex items-center gap-2.5 text-[#CED9D8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={sensorClean}
                 onChange={(e) => setSensorClean(e.target.checked)}
-                className="rounded border-[#3E4554] text-[#E85D04] focus:ring-[#E85D04] bg-[#242A36]"
+                className="rounded border-[#68899C] text-[#D90B1A] focus:ring-[#D90B1A] bg-[#093552]"
               />
               <span>Sensor optik bebas debu pekat / jamur (steril)</span>
             </label>
-            <label className="flex items-center gap-2.5 text-[#D1D5DB] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-[#CED9D8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={batteriesComplete}
                 onChange={(e) => setBatteriesComplete(e.target.checked)}
-                className="rounded border-[#3E4554] text-[#E85D04] focus:ring-[#E85D04] bg-[#242A36]"
+                className="rounded border-[#68899C] text-[#D90B1A] focus:ring-[#D90B1A] bg-[#093552]"
               />
               <span>Jumlah baterai & charger sesuai checklist serah terima</span>
             </label>
@@ -169,7 +171,7 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
           {/* Overdue hours & penalty */}
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="block text-[#9CA3AF] mb-1 font-semibold">
+              <label className="block text-[#CED9D8] mb-1 font-semibold">
                 Keterlambatan (Jam):
               </label>
               <input
@@ -177,11 +179,11 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
                 min={0}
                 value={hoursLate}
                 onChange={(e) => setHoursLate(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white font-mono-tabular"
+                className="w-full px-3 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] font-mono-tabular focus:border-[#D90B1A] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-[#9CA3AF] mb-1 font-semibold">
+              <label className="block text-[#CED9D8] mb-1 font-semibold">
                 Denda Tambahan (Rp):
               </label>
               <input
@@ -190,7 +192,7 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
                 step={50000}
                 value={customPenalty}
                 onChange={(e) => setCustomPenalty(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white font-mono-tabular"
+                className="w-full px-3 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] font-mono-tabular focus:border-[#D90B1A] focus:outline-none"
               />
             </div>
           </div>
@@ -210,7 +212,7 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-semibold text-[#D1D5DB] mb-1">
+            <label className="block text-xs font-semibold text-[#CED9D8] mb-1">
               Catatan Hasil Inspeksi Fisik:
             </label>
             <textarea
@@ -218,23 +220,23 @@ export const ReturnInspectionModal: React.FC<ReturnInspectionModalProps> = ({
               required
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full p-2.5 rounded-xl bg-[#181B20] border border-[#2A2F3A] text-white text-xs focus:border-[#E85D04] focus:outline-none resize-none"
+              className="w-full p-2.5 rounded-xl bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-xs focus:border-[#D90B1A] focus:outline-none resize-none"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-2 flex justify-end gap-2 border-t border-[#23272F]">
+          <div className="pt-2 flex justify-end gap-2 border-t border-[#68899C]/35">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[#181B20] text-xs font-semibold text-[#9CA3AF]"
+              className="px-4 py-2 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs font-semibold text-[#CED9D8]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] text-xs font-bold text-white flex items-center gap-1.5 transition-colors shadow-md shadow-[#E85D04]/20"
+              className="px-5 py-2.5 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-xs font-bold text-[#F6F5EE] flex items-center gap-1.5 transition-colors shadow-md shadow-[#D90B1A]/20"
             >
               <Check className="w-4 h-4" />
               <span>

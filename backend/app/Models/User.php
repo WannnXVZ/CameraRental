@@ -42,9 +42,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'password',
-        'role',
         'avatar_url',
-        'is_active',
         'email_verified_at',
         'last_login_at',
     ];

@@ -56,21 +56,23 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-[#14171D] rounded-2xl border border-[#23272F] w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-[#093552] rounded-2xl border border-[#68899C]/40 w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#23272F] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#68899C]/35 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-[#E85D04]" />
+            <h2 className="text-sm font-bold text-[#F6F5EE] flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-[#D90B1A]" />
               <span>Verifikasi Bukti Transfer & Pembayaran</span>
             </h2>
-            <div className="text-[11px] text-[#9CA3AF]">
+            <div className="text-[11px] text-[#CED9D8]">
               Booking:{' '}
-              <span className="font-mono-tabular text-white font-bold">{booking.booking_code}</span>{' '}
+              <span className="font-mono-tabular text-[#F6F5EE] font-bold">
+                {booking.booking_code}
+              </span>{' '}
               &bull; {booking.customer_name}
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-[#9CA3AF] hover:text-white">
+          <button onClick={onClose} className="p-1 rounded-lg text-[#CED9D8] hover:text-[#F6F5EE]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -79,12 +81,12 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
         <div className="p-6 space-y-6 overflow-y-auto">
           {/* Proof Lightbox */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+            <div className="flex items-center justify-between text-xs text-[#CED9D8]">
               <span>Tangkapan Layar Bukti Transfer:</span>
               <button
                 type="button"
                 onClick={() => setIsZoomed(!isZoomed)}
-                className="text-[#E85D04] hover:underline flex items-center gap-1"
+                className="text-[#F6F5EE] hover:underline flex items-center gap-1"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
                 <span>{isZoomed ? 'Perkecil Tampilan' : 'Perbesar Gambar'}</span>
@@ -92,7 +94,7 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
             </div>
 
             <div
-              className={`rounded-xl border border-[#282D37] overflow-hidden bg-black flex items-center justify-center transition-all ${
+              className={`rounded-xl border border-[#68899C]/35 overflow-hidden bg-[#061D33] flex items-center justify-center transition-all ${
                 isZoomed ? 'h-96' : 'h-52'
               }`}
             >
@@ -109,9 +111,9 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
 
           {/* Amount Matching & Verification Summary */}
           <div className="grid grid-cols-2 gap-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] space-y-1">
-              <div className="text-[#9CA3AF]">Nominal Tagihan Invoice:</div>
-              <div className="font-mono-tabular text-base font-extrabold text-white">
+            <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-1">
+              <div className="text-[#CED9D8]">Nominal Tagihan Invoice:</div>
+              <div className="font-mono-tabular text-base font-extrabold text-[#F6F5EE]">
                 {formatRupiah(booking.total_amount)}
               </div>
             </div>
@@ -130,20 +132,20 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#181B20] border border-[#282D37] text-xs space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#061D33] border border-[#68899C]/35 text-xs space-y-2">
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Nama Pengirim:</span>
-              <span className="font-semibold text-white">
+              <span className="text-[#CED9D8]">Nama Pengirim:</span>
+              <span className="font-semibold text-[#F6F5EE]">
                 {proof?.sender_name || booking.customer_name}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Bank Pengirim:</span>
-              <span className="font-semibold text-white">{proof?.sender_bank || 'BCA'}</span>
+              <span className="text-[#CED9D8]">Bank Pengirim:</span>
+              <span className="font-semibold text-[#F6F5EE]">{proof?.sender_bank || 'BCA'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#9CA3AF]">Tanggal Transfer:</span>
-              <span className="font-semibold text-white">
+              <span className="text-[#CED9D8]">Tanggal Transfer:</span>
+              <span className="font-semibold text-[#F6F5EE]">
                 {proof?.transfer_date || new Date().toISOString().slice(0, 10)}
               </span>
             </div>
@@ -160,11 +162,11 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
                 <span>Form Penolakan Bukti Pembayaran</span>
               </div>
               <div>
-                <label className="block text-[11px] text-[#D1D5DB] mb-1">Pilih Alasan Wajib:</label>
+                <label className="block text-[11px] text-[#CED9D8] mb-1">Pilih Alasan Wajib:</label>
                 <select
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#181B20] border border-[#2A2F3A] text-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg bg-[#061D33] border border-[#68899C]/40 text-[#F6F5EE] text-xs"
                 >
                   <option value="Nominal transfer tidak sesuai tagihan">
                     Nominal transfer tidak sesuai tagihan
@@ -184,7 +186,7 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
                 <button
                   type="button"
                   onClick={() => setRejectMode(false)}
-                  className="px-3 py-1.5 rounded-lg bg-[#242A36] text-xs font-semibold text-white"
+                  className="px-3 py-1.5 rounded-lg bg-[#061D33] border border-[#68899C]/35 text-xs font-semibold text-[#F6F5EE]"
                 >
                   Batal
                 </button>
@@ -202,11 +204,11 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
 
         {/* Modal Footer Actions */}
         {!rejectMode && (
-          <div className="px-6 py-4 border-t border-[#23272F] flex items-center justify-between gap-3 bg-[#101318]">
+          <div className="px-6 py-4 border-t border-[#68899C]/35 flex items-center justify-between gap-3 bg-[#061D33]">
             <button
               type="button"
               onClick={() => setRejectMode(true)}
-              className="px-4 py-2 rounded-xl bg-[#181B20] hover:bg-[#20252E] border border-[#DC2626]/30 text-xs font-semibold text-[#EF4444] transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#093552] hover:bg-[#093552]/80 border border-[#DC2626]/30 text-xs font-semibold text-[#EF4444] transition-colors"
             >
               Tolak Bukti
             </button>
@@ -215,7 +217,7 @@ export const PaymentVerificationModal: React.FC<PaymentVerificationModalProps> =
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-[#181B20] hover:bg-[#20252E] text-xs font-semibold text-[#9CA3AF] transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#093552] border border-[#68899C]/35 text-xs font-semibold text-[#CED9D8] transition-colors"
               >
                 Batal
               </button>

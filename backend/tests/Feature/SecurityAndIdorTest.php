@@ -199,4 +199,42 @@ class SecurityAndIdorTest extends TestCase
 
         $rateLimitedResponse->assertStatus(429);
     }
+
+    public function test_user_role_cannot_be_mass_assigned_during_registration(): void
+    {
+        $response = $this->postJson('/api/v1/auth/register', [
+            'name' => 'Test User',
+            'email' => 'massassign@example.com',
+            'phone' => '081234567899',
+            'password' => 'StrongPass123!',
+            'password_confirmation' => 'StrongPass123!',
+            'role' => 'admin',
+            'is_active' => false,
+        ]);
+
+        $response->assertStatus(201);
+        $created = User::query()->where('email', 'massassign@example.com')->firstOrFail();
+        $this->assertSame('customer', $created->role);
+        $this->assertTrue($created->is_active);
+        $this->assertNotContains('role', (new User)->getFillable());
+        $this->assertNotContains('is_active', (new User)->getFillable());
+    }
+
+    public function test_csv_export_neutralizes_formula_injection_prefixes(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        Booking::factory()->create([
+            'customer_name' => '=SUM(A1:A2)',
+            'customer_email' => 'safe@example.com',
+            'customer_phone' => '+628123456789',
+            'status' => 'confirmed',
+        ]);
+
+        $response = $this->actingAs($admin)->get('/api/v1/admin/reports/transactions/export');
+        $response->assertStatus(200);
+        $csv = $response->getContent();
+        $this->assertIsString($csv);
+        $this->assertStringContainsString("'=SUM(A1:A2)", $csv);
+        $this->assertStringContainsString("'+628123456789", $csv);
+    }
 }

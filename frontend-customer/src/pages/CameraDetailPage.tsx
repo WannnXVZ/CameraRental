@@ -16,12 +16,14 @@ interface CameraDetailPageProps {
   camera: Camera;
   onBack: () => void;
   onProceedToCheckout: () => void;
+  onRequireAuth: (action: () => void) => void;
 }
 
 export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
   camera,
   onBack,
   onProceedToCheckout,
+  onRequireAuth,
 }) => {
   const { addItem } = useCart();
 
@@ -63,12 +65,16 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
   const totalSubtotal = camera.daily_price * totalDays * quantity;
 
   const handleAddToCart = () => {
-    addItem(camera, startDate, endDate, quantity);
+    onRequireAuth(() => {
+      addItem(camera, startDate, endDate, quantity);
+    });
   };
 
   const handleRentNow = () => {
-    addItem(camera, startDate, endDate, quantity);
-    onProceedToCheckout();
+    onRequireAuth(() => {
+      addItem(camera, startDate, endDate, quantity);
+      onProceedToCheckout();
+    });
   };
 
   return (
@@ -76,7 +82,7 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
       {/* Back button */}
       <button
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-xs font-semibold text-[#9CA3AF] hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-[#CED9D8] hover:text-[#F6F5EE] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Kembali ke Katalog</span>
@@ -87,13 +93,13 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
         <div className="lg:col-span-7 space-y-10">
           {/* Main Photo Gallery */}
           <div className="space-y-4">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-[#14171D] border border-[#2A2F3A] relative">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-[#093552] border border-[#68899C]/35 relative">
               <img
                 src={activeImage}
                 alt={camera.name}
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute top-4 left-4 px-3 py-1 rounded bg-black/80 backdrop-blur-md border border-white/10 text-white text-xs font-bold uppercase tracking-wider">
+              <div className="absolute top-4 left-4 px-3 py-1 rounded bg-[#061D33]/85 backdrop-blur-md border border-[#68899C]/40 text-[#F6F5EE] text-xs font-bold uppercase tracking-wider">
                 {camera.brand}
               </div>
             </div>
@@ -107,8 +113,8 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
                     onClick={() => setActiveImage(img.image_url)}
                     className={`w-20 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                       activeImage === img.image_url
-                        ? 'border-[#E85D04] opacity-100'
-                        : 'border-[#2A2F3A] opacity-60 hover:opacity-100'
+                        ? 'border-[#D90B1A] opacity-100'
+                        : 'border-[#68899C]/35 opacity-60 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -123,21 +129,21 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
           </div>
 
           {/* Description */}
-          <div className="space-y-3 border-t border-[#23272F] pt-6">
-            <h2 className="text-xl font-bold text-white">Deskripsi & Performa Alat</h2>
-            <p className="text-sm text-[#9CA3AF] leading-relaxed">
+          <div className="space-y-3 border-t border-[#68899C]/30 pt-6">
+            <h2 className="text-xl font-bold text-[#F6F5EE]">Deskripsi & Performa Alat</h2>
+            <p className="text-sm text-[#CED9D8] leading-relaxed">
               {camera.description ||
                 'Kamera berkualitas profesional yang dirawat secara berkala oleh teknisi berlisensi.'}
             </p>
           </div>
 
           {/* Kit Contents Box (Kelengkapan Sewa) */}
-          <div className="p-5 rounded-2xl bg-[#181B20] border border-[#2A2F3A] space-y-3">
-            <div className="flex items-center gap-2 text-white font-bold text-sm">
+          <div className="p-5 rounded-2xl bg-[#093552] border border-[#68899C]/35 space-y-3">
+            <div className="flex items-center gap-2 text-[#F6F5EE] font-bold text-sm">
               <CheckCircle className="w-4 h-4 text-[#10B981]" />
               <span>Kelengkapan Standar Sewa (Sudah Termasuk)</span>
             </div>
-            <p className="text-xs text-[#D1D5DB] leading-relaxed pl-6">
+            <p className="text-xs text-[#CED9D8] leading-relaxed pl-6">
               {camera.kit_contents ||
                 'Bodi kamera, 2x baterai original, 1x dual charger, 1x memory card high-speed, strap bodi, dan hard case pelindung.'}
             </p>
@@ -145,17 +151,17 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
 
           {/* Technical Specifications Table */}
           {camera.specifications && camera.specifications.length > 0 && (
-            <div className="space-y-4 border-t border-[#23272F] pt-6">
-              <h2 className="text-xl font-bold text-white">Spesifikasi Teknis</h2>
-              <div className="rounded-xl border border-[#2A2F3A] overflow-hidden">
+            <div className="space-y-4 border-t border-[#68899C]/30 pt-6">
+              <h2 className="text-xl font-bold text-[#F6F5EE]">Spesifikasi Teknis</h2>
+              <div className="rounded-xl border border-[#68899C]/35 overflow-hidden">
                 <table className="w-full text-xs text-left">
                   <tbody>
                     {camera.specifications.map((spec, idx) => (
-                      <tr key={idx} className={idx % 2 === 0 ? 'bg-[#181B20]' : 'bg-[#14171D]'}>
-                        <td className="py-3 px-4 font-semibold text-[#9CA3AF] w-1/3 border-b border-[#23272F]">
+                      <tr key={idx} className={idx % 2 === 0 ? 'bg-[#093552]' : 'bg-[#061D33]'}>
+                        <td className="py-3 px-4 font-semibold text-[#CED9D8] w-1/3 border-b border-[#68899C]/25">
                           {spec.spec_name}
                         </td>
-                        <td className="py-3 px-4 text-white font-mono-tabular border-b border-[#23272F]">
+                        <td className="py-3 px-4 text-[#F6F5EE] font-mono-tabular border-b border-[#68899C]/25">
                           {spec.spec_value}
                         </td>
                       </tr>
@@ -167,9 +173,9 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
           )}
 
           {/* User Reviews */}
-          <div className="space-y-4 border-t border-[#23272F] pt-6">
+          <div className="space-y-4 border-t border-[#68899C]/30 pt-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">Ulasan Penyewa Terverifikasi</h2>
+              <h2 className="text-xl font-bold text-[#F6F5EE]">Ulasan Penyewa Terverifikasi</h2>
               <div className="flex items-center gap-1.5 text-sm font-bold text-[#F59E0B]">
                 <Star className="w-4 h-4 fill-current" />
                 <span>{camera.average_rating || 5.0} / 5.0</span>
@@ -180,20 +186,20 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
               {(camera.reviews || []).map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-4 rounded-xl bg-[#181B20] border border-[#2A2F3A] space-y-2"
+                  className="p-4 rounded-xl bg-[#093552] border border-[#68899C]/35 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-white text-xs">
+                    <span className="font-bold text-[#F6F5EE] text-xs">
                       {rev.user?.name || 'Penyewa Terverifikasi'}
                     </span>
-                    <span className="text-[11px] text-[#6B7280]">{rev.created_at}</span>
+                    <span className="text-[11px] text-[#CED9D8]/80">{rev.created_at}</span>
                   </div>
                   <div className="flex text-[#F59E0B]">
                     {Array.from({ length: rev.rating }).map((_, i) => (
                       <Star key={i} className="w-3 h-3 fill-current" />
                     ))}
                   </div>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed">{rev.comment}</p>
+                  <p className="text-xs text-[#CED9D8] leading-relaxed">{rev.comment}</p>
                 </div>
               ))}
             </div>
@@ -202,19 +208,19 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
 
         {/* Right Side: Sticky Booking Calculator Box */}
         <div className="lg:col-span-5 sticky top-28 space-y-6">
-          <div className="rounded-2xl bg-[#181B20] border border-[#2A2F3A] p-6 shadow-2xl space-y-6">
+          <div className="rounded-2xl bg-[#093552] border border-[#68899C]/40 p-6 shadow-2xl space-y-6">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#E85D04]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#CED9D8]">
                 {camera.brand}
               </div>
-              <h1 className="text-2xl font-extrabold text-white mt-1">{camera.name}</h1>
+              <h1 className="text-2xl font-extrabold text-[#F6F5EE] mt-1">{camera.name}</h1>
 
-              <div className="mt-4 pt-4 border-t border-[#23272F] flex items-baseline justify-between">
+              <div className="mt-4 pt-4 border-t border-[#68899C]/30 flex items-baseline justify-between">
                 <div>
-                  <div className="text-[11px] text-[#9CA3AF]">Harga Sewa Harian</div>
-                  <div className="text-2xl font-extrabold text-white font-mono-tabular">
+                  <div className="text-[11px] text-[#CED9D8]">Harga Sewa Harian</div>
+                  <div className="text-2xl font-extrabold text-[#F6F5EE] font-mono-tabular">
                     Rp {camera.daily_price.toLocaleString('id-ID')}
-                    <span className="text-xs text-[#9CA3AF] font-normal"> /hari</span>
+                    <span className="text-xs text-[#CED9D8] font-normal"> /hari</span>
                   </div>
                 </div>
                 <div className="text-right">
@@ -226,51 +232,51 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
             </div>
 
             {/* Date Range Selector */}
-            <div className="space-y-4 pt-4 border-t border-[#23272F]">
-              <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#E85D04]" />
+            <div className="space-y-4 pt-4 border-t border-[#68899C]/30">
+              <div className="text-xs font-bold text-[#F6F5EE] uppercase tracking-wider flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-[#68899C]" />
                 <span>Pilih Jadwal Sewa</span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-[#9CA3AF] font-semibold mb-1">Mulai Sewa</label>
+                  <label className="block text-[#CED9D8] font-semibold mb-1">Mulai Sewa</label>
                   <input
                     type="date"
                     min={new Date().toISOString().slice(0, 10)}
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#121418] border border-[#2A2F3A] rounded-xl text-white font-mono-tabular focus:border-[#E85D04]"
+                    className="w-full px-3 py-2 bg-[#061D33] border border-[#68899C]/40 rounded-xl text-[#F6F5EE] font-mono-tabular focus:border-[#D90B1A]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[#9CA3AF] font-semibold mb-1">Selesai Sewa</label>
+                  <label className="block text-[#CED9D8] font-semibold mb-1">Selesai Sewa</label>
                   <input
                     type="date"
                     min={startDate}
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#121418] border border-[#2A2F3A] rounded-xl text-white font-mono-tabular focus:border-[#E85D04]"
+                    className="w-full px-3 py-2 bg-[#061D33] border border-[#68899C]/40 rounded-xl text-[#F6F5EE] font-mono-tabular focus:border-[#D90B1A]"
                   />
                 </div>
               </div>
 
               {/* Quantity */}
               <div className="flex items-center justify-between pt-2">
-                <span className="text-xs text-[#9CA3AF] font-semibold">Jumlah Unit:</span>
-                <div className="flex items-center gap-2 bg-[#121418] border border-[#2A2F3A] rounded-lg p-1">
+                <span className="text-xs text-[#CED9D8] font-semibold">Jumlah Unit:</span>
+                <div className="flex items-center gap-2 bg-[#061D33] border border-[#68899C]/40 rounded-lg p-1">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold text-[#9CA3AF] hover:text-white hover:bg-[#23272F]"
+                    className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold text-[#CED9D8] hover:text-[#F6F5EE] hover:bg-[#093552]"
                   >
                     -
                   </button>
-                  <span className="w-8 text-center text-xs font-bold font-mono-tabular text-white">
+                  <span className="w-8 text-center text-xs font-bold font-mono-tabular text-[#F6F5EE]">
                     {quantity}
                   </span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold text-[#9CA3AF] hover:text-white hover:bg-[#23272F]"
+                    className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold text-[#CED9D8] hover:text-[#F6F5EE] hover:bg-[#093552]"
                   >
                     +
                   </button>
@@ -279,22 +285,22 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
             </div>
 
             {/* Total Calculation Snapshot */}
-            <div className="p-4 rounded-xl bg-[#14171D] border border-[#23272F] space-y-2 text-xs">
-              <div className="flex justify-between text-[#9CA3AF]">
+            <div className="p-4 rounded-xl bg-[#061D33] border border-[#68899C]/35 space-y-2 text-xs">
+              <div className="flex justify-between text-[#CED9D8]">
                 <span>Durasi Masa Sewa:</span>
-                <span className="text-white font-bold font-mono-tabular">{totalDays} Hari</span>
+                <span className="text-[#F6F5EE] font-bold font-mono-tabular">{totalDays} Hari</span>
               </div>
-              <div className="flex justify-between text-[#9CA3AF]">
+              <div className="flex justify-between text-[#CED9D8]">
                 <span>
                   Biaya Sewa ({quantity} unit x {totalDays} hari):
                 </span>
-                <span className="text-white font-mono-tabular">
+                <span className="text-[#F6F5EE] font-mono-tabular">
                   Rp {totalSubtotal.toLocaleString('id-ID')}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#23272F] flex justify-between text-sm font-bold text-white">
+              <div className="pt-2 border-t border-[#68899C]/25 flex justify-between text-sm font-bold text-[#F6F5EE]">
                 <span>Subtotal:</span>
-                <span className="text-base text-[#E85D04] font-mono-tabular">
+                <span className="text-base text-[#F6F5EE] font-mono-tabular">
                   Rp {totalSubtotal.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -304,13 +310,13 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
             <div className="space-y-3 pt-2">
               <button
                 onClick={handleRentNow}
-                className="w-full py-3.5 rounded-xl bg-[#E85D04] hover:bg-[#D9531E] text-white text-sm font-bold transition-all shadow-lg shadow-[#E85D04]/25 focus-visible:ring-2 focus-visible:ring-white"
+                className="w-full py-3.5 rounded-xl bg-[#D90B1A] hover:bg-[#8F101B] text-[#F6F5EE] text-sm font-bold transition-all shadow-lg shadow-[#D90B1A]/25 focus-visible:ring-2 focus-visible:ring-[#F6F5EE]"
               >
                 Sewa Sekarang
               </button>
               <button
                 onClick={handleAddToCart}
-                className="w-full py-3.5 rounded-xl bg-[#22262E] hover:bg-[#2A2F3A] border border-[#2D333F] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3.5 rounded-xl bg-[#061D33] hover:bg-[#061D33]/80 border border-[#68899C]/50 text-[#F6F5EE] text-sm font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Tambah ke Keranjang</span>
@@ -318,17 +324,17 @@ export const CameraDetailPage: React.FC<CameraDetailPageProps> = ({
             </div>
 
             {/* Trust Assurances */}
-            <div className="space-y-2 pt-4 border-t border-[#23272F] text-[11px] text-[#9CA3AF]">
+            <div className="space-y-2 pt-4 border-t border-[#68899C]/30 text-[11px] text-[#CED9D8]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
                 <span>Sensor Optik 100% Bersih & Lensa Terkalibrasi</span>
               </div>
               <div className="flex items-center gap-2">
-                <Building className="w-4 h-4 text-[#E85D04] shrink-0" />
-                <span>Bisa Ambil Langsung di Counter Senayan (Gratis)</span>
+                <Building className="w-4 h-4 text-[#68899C] shrink-0" />
+                <span>Bisa Ambil Langsung di Counter Toko (Gratis)</span>
               </div>
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#E85D04] shrink-0" />
+                <Truck className="w-4 h-4 text-[#68899C] shrink-0" />
                 <span>Opsi Kirim Kurir Aman Khusus Kamera se-Jakarta</span>
               </div>
             </div>

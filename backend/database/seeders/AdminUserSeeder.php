@@ -13,28 +13,28 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
-            ['email' => 'admin@camerarental.local'],
-            [
+        $admin = User::query()->firstOrNew(['email' => 'admin@camerarental.local']);
+        if (! $admin->exists) {
+            $admin->forceFill([
                 'name' => 'System Administrator',
                 'phone' => '081234567890',
                 'password' => Hash::make('AdminSecure123!'),
                 'role' => 'admin',
                 'is_active' => true,
                 'email_verified_at' => now(),
-            ]
-        );
+            ])->save();
+        }
 
-        User::query()->firstOrCreate(
-            ['email' => 'customer@camerarental.local'],
-            [
+        $customer = User::query()->firstOrNew(['email' => 'customer@camerarental.local']);
+        if (! $customer->exists) {
+            $customer->forceFill([
                 'name' => 'John Doe (Sample Customer)',
                 'phone' => '089876543210',
                 'password' => Hash::make('Customer123!'),
                 'role' => 'customer',
                 'is_active' => true,
                 'email_verified_at' => now(),
-            ]
-        );
+            ])->save();
+        }
     }
 }

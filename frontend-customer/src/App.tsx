@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider, useCart } from './context/CartContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -30,10 +30,24 @@ export const MainApp: React.FC = () => {
   const [cameras, setCameras] = useState<Camera[]>(mockCameras);
   const [categories, setCategories] = useState<Category[]>(mockCategories);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   const [notifications, setNotifications] = useState<InAppNotification[]>([]);
   const [showNotificationBanner, setShowNotificationBanner] = useState(true);
 
+  const { user } = useAuth();
   const { setIsCartOpen } = useCart();
+
+  // Redirect away from protected views if user logs out
+  useEffect(() => {
+    if (
+      !user &&
+      ['checkout', 'payment-instruction', 'orders', 'order-detail', 'profile'].includes(currentPage)
+    ) {
+      setCurrentPage('home');
+      window.location.hash = 'home';
+    }
+  }, [user, currentPage]);
 
   // Load initial data
   useEffect(() => {
@@ -71,7 +85,27 @@ export const MainApp: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const requireAuth = (action: () => void, message: string) => {
+    if (!user) {
+      setIsCartOpen(false);
+      setAuthNotice(message);
+      setPendingAction(() => action);
+      setAuthModalOpen(true);
+      return;
+    }
+    action();
+  };
+
   const navigateTo = (page: string, param?: string) => {
+    if (page === 'orders' || page === 'profile') {
+      requireAuth(() => {
+        setCurrentPage(page);
+        window.location.hash = page;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 'Silakan masuk ke akun Anda untuk melihat pesanan atau profil.');
+      return;
+    }
+
     setCurrentPage(page);
     window.location.hash = page;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -87,10 +121,17 @@ export const MainApp: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleProceedToCheckout = () => {
+  const goToCheckout = () => {
     setIsCartOpen(false);
     setCurrentPage('checkout');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleProceedToCheckout = () => {
+    requireAuth(
+      goToCheckout,
+      'Silakan masuk atau daftar akun terlebih dahulu sebelum melanjutkan penyewaan.'
+    );
   };
 
   const handleBookingSuccess = (booking: Booking) => {
@@ -112,18 +153,18 @@ export const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F1115] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#E85D04]/30 selection:text-white">
+    <div className="min-h-screen bg-[#061D33] text-[#F6F5EE] flex flex-col font-sans selection:bg-[#D90B1A]/30 selection:text-[#F6F5EE]">
       {/* Top Global Notification Alert Banner (if unread notifications exist) */}
       {showNotificationBanner && notifications.length > 0 && notifications[0] && (
-        <div className="bg-[#181B20] border-b border-[#2A2F3A] px-4 py-2 text-xs flex items-center justify-between gap-3 text-[#D1D5DB]">
+        <div className="bg-[#093552] border-b border-[#68899C]/35 px-4 py-2 text-xs flex items-center justify-between gap-3 text-[#CED9D8]">
           <div className="max-w-7xl mx-auto flex items-center gap-2.5 truncate">
-            <span className="w-2 h-2 rounded-full bg-[#E85D04] shrink-0 animate-pulse" />
-            <span className="font-semibold text-white">{notifications[0].data.title}:</span>
-            <span className="truncate text-[#9CA3AF]">{notifications[0].data.message}</span>
+            <span className="w-2 h-2 rounded-full bg-[#D90B1A] shrink-0 animate-pulse" />
+            <span className="font-semibold text-[#F6F5EE]">{notifications[0].data.title}:</span>
+            <span className="truncate text-[#CED9D8]">{notifications[0].data.message}</span>
           </div>
           <button
             onClick={() => setShowNotificationBanner(false)}
-            className="text-[#9CA3AF] hover:text-white p-1 rounded transition-colors"
+            className="text-[#CED9D8] hover:text-[#F6F5EE] p-1 rounded transition-colors"
             aria-label="Tutup notifikasi"
           >
             <X className="w-3.5 h-3.5" />
@@ -135,7 +176,11 @@ export const MainApp: React.FC = () => {
       <Navbar
         onNavigate={navigateTo}
         currentPage={currentPage}
-        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenAuth={() => {
+          setAuthNotice(null);
+          setPendingAction(null);
+          setAuthModalOpen(true);
+        }}
       />
 
       {/* Main Dynamic View Content */}
@@ -161,9 +206,16 @@ export const MainApp: React.FC = () => {
 
         {currentPage === 'camera-detail' && selectedCamera && (
           <CameraDetailPage
+            key={selectedCamera.id}
             camera={selectedCamera}
             onBack={() => navigateTo('catalog')}
-            onProceedToCheckout={handleProceedToCheckout}
+            onProceedToCheckout={goToCheckout}
+            onRequireAuth={(action) =>
+              requireAuth(
+                action,
+                'Silakan masuk atau daftar akun terlebih dahulu untuk menyewa kamera.'
+              )
+            }
           />
         )}
 
@@ -267,7 +319,20 @@ export const MainApp: React.FC = () => {
       />
 
       {/* Global Authentication Modal */}
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      <AuthModal
+        isOpen={authModalOpen}
+        notice={authNotice}
+        onClose={() => {
+          setAuthModalOpen(false);
+          setAuthNotice(null);
+        }}
+        onAuthSuccess={() => {
+          setAuthNotice(null);
+          const next = pendingAction;
+          setPendingAction(null);
+          next?.();
+        }}
+      />
     </div>
   );
 };

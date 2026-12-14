@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-[#0B0D10] border-t border-[#1F232B] text-[#9CA3AF] text-sm pt-14 pb-12">
+    <footer className="bg-[#061D33] border-t border-[#68899C]/35 text-[#CED9D8] text-sm pt-14 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           {/* Brand Info */}
@@ -16,18 +16,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               onClick={() => onNavigate?.('home')}
               className="flex items-center gap-3 text-left focus:outline-none"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#181B20] border border-[#2D333F] flex items-center justify-center text-[#E85D04]">
+              <div className="w-9 h-9 rounded-lg bg-[#093552] border border-[#68899C]/40 flex items-center justify-center text-[#F6F5EE]">
                 <Camera className="w-5 h-5" />
               </div>
-              <span className="font-extrabold text-white text-base tracking-tight">
+              <span className="font-extrabold text-[#F6F5EE] text-base tracking-tight">
                 CAMERA RENTAL
               </span>
             </button>
-            <p className="text-xs leading-relaxed text-[#9CA3AF]">
+            <p className="text-xs leading-relaxed text-[#CED9D8]">
               Platform penyewaan kamera, lensa, dan perlengkapan sinema profesional berlisensi di
               Jakarta. Unit terawat, sensor terkalibrasi, dan siap pakai untuk produksi Anda.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#161920] border border-[#23272F] text-[11px] font-semibold text-[#10B981]">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#093552] border border-[#68899C]/35 text-[11px] font-semibold text-[#10B981]">
               <ShieldCheck className="w-4 h-4" />
               <span>Jaminan Sensor Bersih 100%</span>
             </div>
@@ -35,20 +35,28 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Quick Links */}
           <div className="space-y-3 text-left">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider">Katalog Sewa</h4>
+            <h4 className="font-bold text-[#F6F5EE] text-xs uppercase tracking-wider">Katalog Sewa</h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button
                   onClick={() => onNavigate?.('catalog', 'mirrorless')}
-                  className="hover:text-white transition-colors text-left"
+                  className="hover:text-[#F6F5EE] transition-colors text-left"
                 >
                   Kamera Mirrorless Full-Frame
                 </button>
               </li>
               <li>
                 <button
+                  onClick={() => onNavigate?.('catalog', 'dslr')}
+                  className="hover:text-[#F6F5EE] transition-colors text-left"
+                >
+                  Kamera DSLR Profesional
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigate?.('catalog', 'cinema')}
-                  className="hover:text-white transition-colors text-left"
+                  className="hover:text-[#F6F5EE] transition-colors text-left"
                 >
                   Kamera Sinema Profesional
                 </button>
@@ -56,15 +64,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>
                 <button
                   onClick={() => onNavigate?.('catalog', 'lensa')}
-                  className="hover:text-white transition-colors text-left"
+                  className="hover:text-[#F6F5EE] transition-colors text-left"
                 >
-                  Lensa Prime & Zoom GM / L-Series
+                  Lensa Kamera & Telefoto
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => onNavigate?.('how-it-works')}
-                  className="hover:text-white transition-colors text-left"
+                  className="hover:text-[#F6F5EE] transition-colors text-left"
                 >
                   Panduan & Alur Sewa
                 </button>
@@ -74,16 +82,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Store & Jam Operasional */}
           <div className="space-y-3 text-left">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider">
+            <h4 className="font-bold text-[#F6F5EE] text-xs uppercase tracking-wider">
               Lokasi Counter
             </h4>
             <div className="space-y-2 text-xs">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#E85D04] shrink-0 mt-0.5" />
-                <span>Jl. Senayan Raya No. 45, Kebayoran Baru, Jakarta Selatan 12180</span>
+                <MapPin className="w-4 h-4 text-[#68899C] shrink-0 mt-0.5" />
+                <span>Jl. Contoh Alamat No. 123, Kota Anda 00000 (Data Dummy)</span>
               </div>
               <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#E85D04] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-[#68899C] shrink-0 mt-0.5" />
                 <span>Buka Setiap Hari: 08:00 - 21:00 WIB</span>
               </div>
             </div>
@@ -91,24 +99,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Customer Service Contacts */}
           <div className="space-y-3 text-left">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider">
+            <h4 className="font-bold text-[#F6F5EE] text-xs uppercase tracking-wider">
               Layanan Bantuan
             </h4>
             <div className="space-y-2 text-xs">
               <a
-                href="https://wa.me/6281289123456"
+                href="https://wa.me/6280000000000"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-[#10B981] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#E85D04]" />
-                <span>0812-8912-3456 (WhatsApp Cepat)</span>
+                <Phone className="w-4 h-4 text-[#68899C]" />
+                <span>0800-0000-0000 (Contoh WhatsApp)</span>
               </a>
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#E85D04]" />
-                <span>support@camerarental.id</span>
+                <Mail className="w-4 h-4 text-[#68899C]" />
+                <span>cs@example.com</span>
               </div>
-              <p className="text-[11px] text-[#6B7280] pt-1">
+              <p className="text-[11px] text-[#CED9D8]/80 pt-1">
                 Layanan konsultasi pemilihan lensa & gear tersedia via WhatsApp selama jam
                 operasional counter.
               </p>
@@ -117,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Copyright Bottom */}
-        <div className="border-t border-[#1C2028] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6B7280] gap-4">
+        <div className="border-t border-[#68899C]/25 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#CED9D8]/80 gap-4">
           <div>
             &copy; {new Date().getFullYear()} PT Camera Rental Indonesia. Seluruh hak cipta
             dilindungi undang-undang.
@@ -125,13 +133,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="flex items-center gap-6">
             <button
               onClick={() => onNavigate?.('terms')}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#F6F5EE] transition-colors"
             >
               Ketentuan Layanan
             </button>
             <button
               onClick={() => onNavigate?.('terms')}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#F6F5EE] transition-colors"
             >
               Pedoman Kerusakan & Denda
             </button>

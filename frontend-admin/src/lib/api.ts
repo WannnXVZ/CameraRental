@@ -75,17 +75,18 @@ export const initialPopularCameras: PopularCameraMetric[] = [
 
 export const initialInventoryBreakdown: InventoryStatusBreakdown[] = [
   { status: 'available', label: 'Tersedia di Rak', count: 14, color: '#10B981' },
-  { status: 'in_use', label: 'Sedang Disewa', count: 6, color: '#E85D04' },
-  { status: 'booked', label: 'Terkunci Jadwal', count: 3, color: '#3B82F6' },
+  { status: 'in_use', label: 'Sedang Disewa', count: 6, color: '#D90B1A' },
+  { status: 'booked', label: 'Terkunci Jadwal', count: 3, color: '#68899C' },
   { status: 'maintenance', label: 'Perawatan / QC', count: 2, color: '#F59E0B' },
-  { status: 'retired', label: 'Non-Aktif', count: 1, color: '#6B7280' },
+  { status: 'retired', label: 'Non-Aktif', count: 1, color: '#CED9D8' },
 ];
 
 export const initialCategories: Category[] = [
   { id: 'cat-mirrorless', name: 'Kamera Mirrorless', slug: 'mirrorless', cameras_count: 3 },
-  { id: 'cat-cinema', name: 'Kamera Sinema', slug: 'cinema', cameras_count: 1 },
-  { id: 'cat-lenses', name: 'Lensa Prime & Zoom', slug: 'lensa', cameras_count: 2 },
-  { id: 'cat-accessories', name: 'Audio, Grip & Aksesoris', slug: 'aksesoris', cameras_count: 0 },
+  { id: 'cat-dslr', name: 'Kamera DSLR', slug: 'dslr', cameras_count: 2 },
+  { id: 'cat-cinema', name: 'Kamera Sinema', slug: 'cinema', cameras_count: 2 },
+  { id: 'cat-lenses', name: 'Lensa', slug: 'lensa', cameras_count: 3 },
+  { id: 'cat-accessories', name: 'Audio, Lighting & Grip', slug: 'aksesoris', cameras_count: 3 },
 ];
 
 export const initialCameras: Camera[] = [

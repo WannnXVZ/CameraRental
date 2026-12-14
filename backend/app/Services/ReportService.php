@@ -61,7 +61,7 @@ class ReportService
         ]);
 
         foreach ($bookings as $booking) {
-            fputcsv($output, [
+            $this->writeCsvRow($output, [
                 $booking->booking_code,
                 $booking->customer_name,
                 $booking->customer_email,
@@ -204,7 +204,7 @@ class ReportService
         fputcsv($output, ['Nama Kamera', 'Brand', 'Jumlah Unit', 'Total Hari Tersewa']);
 
         foreach ($data as $row) {
-            fputcsv($output, [
+            $this->writeCsvRow($output, [
                 $row['name'],
                 $row['brand'],
                 $row['total_units'],
@@ -282,7 +282,7 @@ class ReportService
         fputcsv($output, ['ID Denda', 'Kode Booking', 'Tipe', 'Keterangan', 'Nominal (IDR)', 'Status', 'Tanggal']);
 
         foreach ($report['items'] as $penalty) {
-            fputcsv($output, [
+            $this->writeCsvRow($output, [
                 $penalty->id,
                 $penalty->booking->booking_code ?? '',
                 strtoupper($penalty->type),
@@ -327,5 +327,28 @@ class ReportService
         }
 
         return $query;
+    }
+
+    /**
+     * Write a CSV row after neutralizing spreadsheet formula-injection prefixes.
+     *
+     * @param  resource  $handle
+     * @param  list<mixed>  $row
+     */
+    private function writeCsvRow($handle, array $row): void
+    {
+        $safeRow = array_map(static function (mixed $cell): string|int|float {
+            if (is_int($cell) || is_float($cell)) {
+                return $cell;
+            }
+            $str = (string) $cell;
+            if ($str !== '' && in_array($str[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                return "'".$str;
+            }
+
+            return $str;
+        }, $row);
+
+        fputcsv($handle, $safeRow);
     }
 }

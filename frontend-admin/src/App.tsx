@@ -164,7 +164,7 @@ export const AdminDashboardShell: React.FC = () => {
   }[currentTab] || { title: 'Portal Operasional', subtitle: 'Camera Rental Indonesia' };
 
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#F3F4F6] flex font-sans">
+    <div className="min-h-screen bg-[#061D33] text-[#F6F5EE] flex font-sans">
       {/* Sidebar Navigation */}
       <Sidebar
         currentTab={currentTab}
